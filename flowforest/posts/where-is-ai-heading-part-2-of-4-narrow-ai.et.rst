@@ -63,6 +63,8 @@ Erinevus on mõtlemapanev - suur keelemudel kasutab sama ülesande täitmiseks �
       </details>
    </embed>
 
+TODO: veel põhjuseid, seletusi?
+
 Nendel põhjustel soovitan ma kõigil pidada meeles, et (++)
 
 .. math::
@@ -100,72 +102,80 @@ Pikka aega on inimkonda huvitanud küsimused:
 
 Rakud, mida kutsutakse **neuroniteks**, mängivad olulist osa vastuses kõigile neile küsimustele.
 Ajus on miljardeid neuroneid, mis moodustavad keerukaid võrgustikke, talletades me mälestusi, 
-kujundades me isikuomadusi, suunates me otsuseid, ja töödeldes ...
-
-Cells called **neurons** play an important role in answering all of the questions above. 
-In the brain, billions of neurons form complicated networks that encode memories, 
-shape personalities, drive decisions, and process the sensations of touch, taste, sight, smell, and sound 
-(for a deeper overview of this topic, read more at 
+kujundades me isikuomadusi, suunates me otsuseid, ja töödeldes puudutuse, maitse, nägemise, lõhna ja heli aistinguid 
+(sellest teemast sügavama ülevaate saamiseks loe lähemalt siit: 
 `Khan Academy <https://www.khanacademy.org/science/biology/human-biology/neuron-nervous-system/a/overview-of-neuron-structure-and-function>`_).
 
-Some interesting facts about neurons in our brains and bodies:
+Mõned huvitavad faktid neuronite kohta meie ajus ja kehas: 
 
-* An adult human brain contains approximately `80 billion neurons <https://academic.oup.com/brain/article/148/3/689/7909879?login=false>`_.
-* A single neuron may be connected to 1000-10'000 other neurons.
-* The `longest neuron in the human body <https://en.wikipedia.org/wiki/Sciatic_nerve>`_ can be over a meter long (from the bottom of the spine to toes). 
-  However, most neurons in the brain are less than a millimeter in length.
+* Täiskasvanud inimese aju sisaldab umbes `80 miljardit neuronit <https://academic.oup.com/brain/article/148/3/689/7909879?login=false>`_.
+* Üks neuron võib olla ühendatud kuni 1000-10'000 muu neuroniga.
+* Pikim neuron `inimese kehas <https://en.wikipedia.org/wiki/Sciatic_nerve>`_ on üle meetri pikk (varvastest selgroo alguseni). 
+  Enamik neuroneid (ajus) on siiski alla millimeetri pikkused.
 
-For example, human vision is made possible by a large number of neurons working together.
-Although neural networks consisting of hundreds of millions neurons are hard to study,
-each individual neuron by itself is (comparatively speaking) much simpler.
+Ka nägemise teeb võimalikuks suur hulk neuroneid, mis moodustavad hiiglasliku võrgustiku.
+Ning kuigi sadadest miljonitest neuronitest koosnevad närvivõrgud on keerulised ja
+neid on raske uurida, on iga üksik neuron iseenesest palju lihtsama ehitusega.
 
 .. |unicode1| image:: /images/unicode1.png
 .. |unicode2| image:: /images/unicode2.png
 .. |unicode3| image:: /images/unicode3.png
 .. |unicode4| image:: /images/unicode4.png
 
-In simple terms, neurons work like this:
+Lihtsustatult öeldes töötavad neuronid nii: 
 
-| |unicode1| They receive inputs (chemical and electrical) from multiple sources.
-| |unicode2| Those inputs are combine into a single signal.
-| |unicode3| If the input signals are strong enough, an output signal is fired.
-| |unicode4| The output signal reaches the next neuron (or neurons).
+| |unicode1| Nad saavad sisendeid (nii keemilisi kui elektrilisi) mitmest allikast.
+| |unicode2| Need sisendid liidetakse kokku üheks signaaliks.
+| |unicode3| Kui sisendsignaal on piisavalt tugev, edastab neuron väljundsignaali.
+| |unicode4| Väljundisignaal jõuab järgmise neuronini.
 
-The following diagram shows how a neuron actually looks like.
+Järgnev skeem demonstreerib neuroni ehitust.
 
 .. image:: /images/part2/neuron.png
-   :alt: A biological neuron
+   :alt: Bioloogilise neuroni ehitus.
 
-*A biological neuron. Source: Clker-Free-Vector-Images via Pixabay (modified).*
+*Bioloogilise neuroni ehitus. Allikas: Clker-Free-Vector-Images, Pixabay (muudetud).*
 
-Scientists soon realized that while a brain with billions of neurons is bafflingly complex,
-an individual neuron is surprisingly simple to describe mathematically.
-Building on that idea,
-`Frank Rosenblatt <https://en.wikipedia.org/wiki/Frank_Rosenblatt>`_
-came up in 1957 with the idea of a `perceptron <https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron>`_,
-a simplified mathematical model of a neuron:
+Teadlased said peagi aru, et kuigi aju oma kõigi miljardite neuronitega on hämmastavalt keeruline, 
+on üksikut neuronit matemaatiliselt üsna lihtne kirjeldada.
+Sellele mõttele toetudes tuli `Frank Rosenblatt <https://en.wikipedia.org/wiki/Frank_Rosenblatt>`_ 1957. aastal välja  
+`pertseptroni mudeliga <https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron>`_, mis on lihtsustatud matemaatiline mudel
+neuronist:
 
-| |unicode1| It receives input values (positive or negative numbers).
-| |unicode2| It combines those values using specific weights (this will be explained more later).
-| |unicode3| It produces “1” if the combined value is positive; otherwise, the output is “0”.
-| |unicode4| The output value becomes an input for the next neuron (or neurons).
+| |unicode1| See saab sisendiks väärtused (positiivsed või negatiivsed numbrid).
+| |unicode2| Need sisendid kombineeritakse kokku üheks väärtuseks teatud kaalude abil (sellest on all kirjas lähemalt).
+| |unicode3| Tulemuseks on "1", kui kombineeritud väärtus on positiivne; vastasel juhul on tulemus "0".
+| |unicode4| Väljundväärtus muutub sisendiks järgmisele neuronile (või neuronitele).
 
-The following image shows this mathematical model side by side with a biological neuron.
+TODO: whitespace here. (eng also?)
+
+Järgmine pilt kujutab kõrvuti bioloogilist neuronit ja selle matemaatilist mudelit.
 
 .. image:: /images/part2/neuron_comparison.png
-   :alt: Biological neuron vs artificial neuron
+   :alt: Bioloogiline vs tehislik neuron
 
-*Biological neuron vs artificial neuron. Source: left - same as the previous image (modified); right - by author.*
+*Bioloogiline vs tehislik neuron. Allikas: vasakul - sama, mis eelmine pilt (muudetud); paremal - autori joonis.*
 
-**A technical remark**. *In modern neural networks, the step* |unicode3| |nbsp| *is usually done a bit differently than in the perceptron model.
-The exact method for doing 
-so (the activation function) differs between various AI models. 
-For more examples and mathematical details,*
-`consult here <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
+**Tehniline kõrvalmärkus**. *Moodsates närvivõrkudes tehakse sammu* |unicode3| |nbsp| *tavaliselt natuke teisiti kui pertseptroni puhul.
+Täpne meetod selleks (aktiveerimisfunktsioon) sõltub valitud tehisintellekti mudelist. 
+Rohkem näiteid ja matemaatilisi detaile saab lugeda* `siit <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
+
+Sama matemaatilise struktuuri peale on ehitatud valdav osa tänapäeval kasutatavatest närvivõrkudest (sealhulgas LLM mudelid). 
+Üksikult võetuna ei ole neuron (kas bioloogiline või tehislik) eriti võimas; aga kui ühendada 
+nad miljonitest koosnevatesse võrkudesse (++), hakkavad ilmsiks tulema
+üllatavad (++) käitumisviisid, kui neid õigesti treenida (++) (täpsemalt sellest allpool).
+
+TODO: remove eng:
 
 The same basic mathematical structure for neurons powers the vast majority of neural networks used today (including LLMs). 
 Taken individually, a neuron (either biological or artificial) is not particularly powerful; combine them into networks 
 consisting of millions, and surprising behaviors start to emerge if they are suitably trained (more about this below).
+
+Kui pertseptron 1957. aastal leiutati, lõi see teadlaste hulgas laineid (++).
+Kuid sellel lähenemisel olid omad piirangud. 
+Järgmistes paragrahvides näeme, mis need olid ja kuidas on aja jooksul närvivõrgud arenenud.
+
+TODO: remove eng:
 
 When the perceptron was invented in 1957, it attracted considerable amount of research interest. 
 However, perceptrons also had their limitations. In the next sections, we will see what those were
