@@ -1,5 +1,5 @@
-.. title: Where is AI heading - part 2: Narrow AI
-.. slug: where-is-ai-heading-part-2-narrow-ai
+.. title: Where is AI heading - part 1: narrow AI
+.. slug: narrow-ai
 .. date: 2026-12-18 2:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 

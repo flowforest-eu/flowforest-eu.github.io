@@ -1,5 +1,5 @@
-.. title: Ülevaade AI arengusuundadest - osa 2: Kitsas AI
-.. slug: where-is-ai-heading-part-2-narrow-ai-hidden
+.. title: Kitsas AI
+.. slug: narrow-ai-hidden
 .. date: 2026-12-18 2:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 
