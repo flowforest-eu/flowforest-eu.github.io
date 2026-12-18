@@ -1,12 +1,11 @@
 .. title: Ülevaade AI arengusuundadest - osa 1
 .. slug: where-is-ai-heading-part1
 .. date: 2026-08-10 08:22:32 UTC+03:00
-.. tags: 
+.. tags: AI, AI-progress
 .. category: 
 .. link: 
 .. description: 
 .. type: text
-.. tags: AI, AI-progress
 
 .. raw:: html
 

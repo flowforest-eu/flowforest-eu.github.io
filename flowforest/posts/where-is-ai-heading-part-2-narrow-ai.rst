@@ -7,7 +7,6 @@
 .. description: 
 .. type: text
 .. has_math: true
-.. status: draft
 
 .. |nbsp| unicode:: 0xA0 
    :trim:
@@ -157,21 +156,21 @@ The following image shows this mathematical model side by side with a biological
 
 *Biological neuron vs artificial neuron. Source: left - same as the previous image (modified); right - by author.*
 
+The same basic mathematical structure for neurons powers the vast majority of neural networks used today (including LLMs). 
+Taken individually, a neuron (either biological or artificial) is not particularly powerful; combine them into networks 
+consisting of millions, and surprising behaviors start to emerge if they are suitably trained.
+
 .. container:: indent-group
 
    **A technical remark**. *In modern neural networks, the step* |unicode3| |nbsp| *is usually done differently than in the perceptron model.
-   The exact method for doing so (the activation function) differs between various AI models. 
-   A common example of an activation function is ReLU, which works in the following way:*
+   The exact method for doing so (the activation function) differs between various AI models;
+   a common example of an activation function is ReLU, which works in the following way:*
 
    * *If the value is positive, it is passed on as output;*
    * *If the value is negative, the output is 0.*
 
    *For more examples of activation functions and mathematical details about them,*
    `consult here <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
-
-The same basic mathematical structure for neurons powers the vast majority of neural networks used today (including LLMs). 
-Taken individually, a neuron (either biological or artificial) is not particularly powerful; combine them into networks 
-consisting of millions, and surprising behaviors start to emerge if they are suitably trained.
 
 When the perceptron was invented in 1957, it attracted considerable amount of research interest. 
 However, perceptrons also had their limitations. In the next section, we will see what those were
@@ -439,7 +438,7 @@ both from human and computer play. It is fascinating that the models that they t
 the same architecture that AlexNet used. However, this time the inputs to the models were states of Go games, not images.
 
 In order to not make this post any longer than strictly necessary, I leave the choice to you - 
-feel free to read the technical details of how AlphaGo works at a technical level; or skip it.
+feel free to read the technical details of how AlphaGo works at a technical level, or skip it.
 
 .. raw:: html
 
@@ -552,7 +551,7 @@ into various AI systems. In the next blog post, we will look into a crucial ques
    <a class="reference external" href="https://awards.acm.org/about/2018-turing">2018 Turing Award</a>
    for:</p>
    <blockquote cite="https://awards.acm.org/about/2018-turing" style="margin-top: 0px;">
-      <p>&nbsp; conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.</p>      
+      <p>&nbsp; “conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.”</p>      
    </blockquote>
 
 ------------
