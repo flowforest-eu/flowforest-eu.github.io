@@ -1,5 +1,5 @@
-.. title: Ülevaade AI arengusuundadest - osa 1
-.. slug: where-is-ai-heading-part1
+.. title: Kui hea on AI keskendumisvõime?
+.. slug: ai-time-horizons
 .. date: 2026-08-10 08:22:32 UTC+03:00
 .. tags: AI, AI-progress
 .. category: 
@@ -10,8 +10,6 @@
 .. raw:: html
 
     <embed>
-      <p class="show_if_not_teaser"; style="display:none;"><em>See postitus on esimene osa mitmeosalisest seeriast, mis räägib AI arengusuundadest ja 
-      trendidest.</em></p>
       <p class="show_if_not_teaser"; style="display:none;"><strong>Märkus</strong>. <em>Enamus mudelitest, mida siin postituses käsitlen, on 
       LLM-d ("Large Language Model", eesti keeles "suur keelemudel"). Kasutan terminit "LLM", kui soovin rõhutada, et räägin just neist; 
       üldisemat terminit "AI" kasutan, kui räägin üleüldiselt kõikvõimalikest AI süsteemidest ja arhitektuuridest 
@@ -273,7 +271,7 @@ kerida lehe allosani).
 Kuhu edasi?
 =====================
 
-Selle postitus oli 1. osa AI arengu teemalisest artiklite seeriast. Keskendusin siin sellele, kuidas LLM'de ajaline järjepidevus on paranenud aja jooksul.
+Siin postituses keskendusime sellele, kuidas LLM'd on arenenud aja jooksul.
 Samas on LLM'del teisi olulisi puudujääke, mida on vaja lahata:
 
 * hoolimata sellest, et LLM'd on oluliselt edasi arenenud, jäävad nad tihti hätta üllatavate ülesannete juures, mis on inimestele väga lihtsad;

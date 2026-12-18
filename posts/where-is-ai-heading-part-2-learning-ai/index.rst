@@ -1,5 +1,5 @@
 .. title: Where is AI heading - part 3: How does AI learn?
-.. slug: where-is-ai-heading-part-3-learning-ai
+.. slug: where-is-ai-heading-part-2-learning-ai
 .. date: 2026-12-17 8:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 
