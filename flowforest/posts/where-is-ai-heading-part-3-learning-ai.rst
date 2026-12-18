@@ -1,6 +1,6 @@
-.. title: Ülevaade AI arengusuundadest - osa 2/4: Kitsas AI
-.. slug: where-is-ai-heading-part-2-of-4-narrow-ai
-.. date: 2026-11-29 8:00:59 UTC+02:00
+.. title: Where is AI heading - part 3: How does AI learn?
+.. slug: where-is-ai-heading-part-3-learning-ai
+.. date: 2026-12-17 8:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 
 .. link: 
@@ -12,170 +12,176 @@
 .. |nbsp| unicode:: 0xA0 
    :trim:
 
-**Lugemisaeg**: ~25 minutit.
+TODO: Re-factor this.
 
-TODO: TI või AI???
+-------------------
+Keep or throw away?
 
-Üldiselt saab TI (tehisintellekt, ingl. k. *AI*) süsteeme jagada kahte kategooriasse:
+The next diagram shows a toy example of a 3-layer neural network (the input layer is not counted).
+On the left (red) is an input layer; it is followed by multiple hidden layers (blue).
+The network concludes with an output layer (green), containing a single neuron in this example.
+Of course, this is just a toy example and neural networks nowadays used for practical applications 
+contain more layers and a lot more neurons (typically millions of neurons, or more).
 
-* **Kitsale ülesandele keskenduv** tehisintellekt (TODO) (inglise keeles - *narrow AI*).
-* **??** tehisintellekt (TODO) (inglise keeles - *general-purpose AI*)
+.. image:: /images/part2/neural_net80.png
+   :alt: A simplified illustration of a deep neural network.
 
-Lühiduse mõttes kasutame edaspidi mõisteid **kitsas TI** ja **laiapõhjaline TI**.
+*A simplified illustration of a deep neural network. Source: Terra Incognita (modified)*.
 
-Iga juturobot (*chatbot*) ning selle taga olev suur keelemudel (*large language model*, ehk *LLM*) liigitub laiapõhjalise TI kategooria alla; (++)
-Kitsa TI näiteks võib tuua mudeli, mis tegeleb piltidelt objektide tuvastamisega.
+-------------------
 
-Selle postituses keskendume me kitsale TI-le. 
-Siinkohal võib tekkida küsimus: kui tänapäeval kasutatakse igal pool laialdaselt suuri keelemudeleid, miks siis enam üldse kitsast TI-d vaja on?
+**Reading time**: ~25 minutes.
 
-Esiteks on selle erisuse sissetoomine vajalik sellepärast, et paljude inimeste jaoks on "TI" (või "AI") saanud sünonüümiks suurte keelemudelite ehk LLM-dega.
-See on problemaatiline, sest see muudab raskeks sisukate arutelude pidamise TI süsteemide ja nende regulatsiooni kohta. (++)
-Paljud olulised ja keerulised küsimused suurte keelemudelite kohta, sealhulgas nende turvalisuse ja joondatuse (ingl. k. *alignment*) kohta muutuvad sisuliselt
-olematuks (või on palju kergemini lahendatavad), kui neid küsimusi vaadelda kitsa TI kontekstis.
+In a very broad sense, AI models can be divided into two categories:
 
-Teine oluline faktor on energiatarbimise efektiivsus. Selleks võrdleme energia hulka (mõõtühik on `džaul <https://et.wikipedia.org/wiki/D%C5%BEaul>`_),
-mis kulub, et tuvastada pildi sisu ühelt pildilt:
+* **Narrow** AI models, which perform one (or a few) specific functions.
+* **General-purpose** AI models, which are intended to perform a variety of tasks.
 
-* Tüüpilise kitsa AI mudeli korral jääb energiakasutus vahemikku 0.05-2 džauli (`rohkem infot <https://arxiv.org/pdf/2412.09731>`) - selle energiaga saab tüüpiline kodune LED principle
-  põleda vähem kui 0.1 sekundit.
-* Suure keelemudeli korral võib samale objektituvastuse ülesandele kuluda ~200-300 džauli (`rohkem infot <https://arxiv.org/abs/2311.16863>`_). Kui LLM poolt antud vastus on antud
-  jutustavas või pikalt kirjeldavas formaadis, võib energikasutus kasvada üle 3000 džauli - energiakogus, mida kodune LED pirn tarbiks 4 minuti jooksul.
+To give a concrete example, any modern chatbot (*Large Language Model*, or *LLM*) is a general-purpose system (regardless of how capable it is).
+An example of a narrow AI system would be an *image classifier model*, which has one purpose only - it takes images as input and classifies them
+based on what is present in the image.
 
-Erinevus on mõtlemapanev - suur keelemudel kasutab sama ülesande täitmiseks ära **3000** korda rohkem energiat!
+In this post, we will focus on narrow AI models. One may ask: if LLMs are everywhere nowadays, why should we care about narrow AI?  
+
+First of all, for many people the word “AI” has become synonymous with LLMs. I think that this is rather problematic and makes it extremely hard to have meaningful 
+public discourse about the risks and benefits of AI systems and their regulation. A lot of valid and difficult questions about LLMs (in particular about 
+their safety and alignment) are either non-issues or are much milder for more narrow AI systems.
+
+Energy efficiency is another major factor. To see why, let's compare how much energy (in 
+`joules <https://whateverconverter.com/glossary/joule/>`_)
+it takes to identify the contents of a single image:
+
+* For a typical **narrow** AI system, the energy usage falls in the range of 0.05-2 joules 
+  (`more details <https://arxiv.org/pdf/2412.09731>`_) - the equivalent of a household LED lightbulb shining for less than 0.1 seconds (essentially, one blink of an LED).
+* For an LLM, the same classification task could be ~200-300 joules (`more details <https://arxiv.org/abs/2311.16863>`_). 
+  If the answer is given by the LLM in conversational format, the answer can easily be more than 10 times longer, bringing the energy usage to over 3000 joules - 
+  the LED lightbulb shining for 4 minutes straight.
+
+The difference is mind-blowing: using an LLM for the same task uses **~3000** times more energy!
 
 .. raw:: html
 
    <embed>
       <details>
-         <summary>Vajuta siia, et saada teada rohkem - kust tuleb 3000-kordne erinevus energia tarbimises?</summary>
+         <summary>Click here for a deep dive - where does the 3000x energy difference come from?</summary>
          <ul class="simple">
-         <li><p>Üks olulistest faktoritest on see, et jutustava vastuse loomine kulutab rohkem energiat - ja keelemudelitele meeldib vastata pikalt ja lohisevalt.</p></li>
-         <li><p>Isegi, kui keelemudeli vastus on antud lühidalt ning ilma ebavajaliku mürata, peavad keelemudelid siiski vastuse üles ehitama 
-         järk-järgult, kasutades energiat iga sõna loomisel (++) (selle kohta on pikemalt juttu järgmises postituses).</p></li>
-         <li><p>Keelemudelite arhitektuur on raskekaalulisem - nende miljardite parameetrite töötlemine vajab oluliselt rohkem arvutusvõimsust iga kihi 
-         juures kui kitsad AI süsteemid.
+         <li><p>A major factor is that the conversational answers take a lot more energy to produce - and LLMs <em>love</em> to be wordy.</p></li>
+         <li><p>Even if the classification result is provided without unnecessary clutter (“A golden retriever sitting on the grass at sunset”), LLMs still build up
+         the answer word by word, using up a considerable amount of energy to produce each word
+         (<em>to be more precise, the answer is built up using chunks of words, called tokens - more about that in the next blog post</em>).</p></li>
+         <li><p>Unlike lightweight traditional models, LLMs require power-hungry GPU clusters to process requests.</p></li>
+         <li><p>The architecture of LLMs is vastly heavier - evaluating their billions of parameters requires far more layer-by-layer 
+         computation than a narrow AI system.</p></li>
          </ul>
-         <p style="font-size: 0.8em;">Keelemudelite energikasutuse jaoks on antud erinevaid hinnanguid, mõned madalamad ja mõned oluliselt suuremad kui see artikkel, 
-         millele ma viitasin (mis andis hinnanguks 200-300 džauli).
-         Ma valisin selle artikli, sest see keskendus just pildituvastuse ülesandele ning ta antud hinnang oli mõistlikus tasakaalus teiste, ekstreemsemate hinnangute vahel
-         (kõige suuremad hinnangud keelemudelite energiakasutuse kohta küündisid 10'000 džaulini).</p>
+         <p style="font-size: 0.8em;">There are many estimates for LLM energy usage in different contexts, some lower and some significantly higher 
+         than the source I linked above (which gave an estimate of ~200-300 joules). 
+         I chose this source, since it looked at classification tasks specifically and it represented a middle ground between some of the more extreme 
+         (both low and high) estimates; the highest estimates reached 10'000 joules.
+         Of course, as model sizes continue to grow, they will become even more energy-intensive.</p>
       </details>
    </embed>
 
-TODO: veel põhjuseid, seletusi?
-
-Nendel põhjustel soovitan ma kõigil pidada meeles, et (++)
+For those reasons, I think everyone should keep in mind that:  
 
 .. math::
 
-  TI \neq LLM.   
+  AI \neq LLM.   
 
-Nendel põhjustel soovitaksin ma alati valida kitsa AI mudeli olukorras, kus sama tulemust on võimalik saavutada nii kitsa TI mudeliga kui ka laiapõhjalise AI mudeliga. (++)
+In general, whenever there is a narrow AI model that solves a given task as well as a general-purpose AI model, I recommend
+using the narrow AI model.
 
-Oluline on märkida, et kitsad AI mudelid on saavutanud (ja jätkavad saavutamist) mitmeid muljetavaldavaid tulemusi. Peatükis `Mida on kitsas AI meile andnud?`_
-vaatleme me mitmeid näiteid Google DeepMind poolt, mis eelnevad moodsate juturobotite leiutamisele:
+Crucially, narrow AI systems have produced (and continue to produce!) many impressive results. In the section `What has deep learning given us?`_
+we will look into several examples from Google DeepMind that predate the creation of modern chatbots. Those examples include:
 
-* TI mudel, mis oskab mängida Go mängu professionaalsel tasemel - ülesanne, mida arvati olevat võimatu arvutitele, kuna Go mäng rajaneb suuresti intuitsioonil.
-* TI mudel, mis oskab suure täpsusega ennustada valkude 3D struktuuri - probleem, mis oli üldisel kujul lahendamata 50 aastat.
+* An AI model that plays the game of Go, which was considered to be nearly impossible for computers to master, since it relies largely on intuition.
+* An AI model that can accurately predict the 3D structure of proteins, which was a major open area of research for 50 years.
 
-Seda viimast näidet võib täna (2026. aastal) liialdamata nimetada suurimaks bioloogiliseks läbimurdeks, mida tehisintellekt on saavutanud. 2024. aastal
-said selle loojad selle töö eest Nobeli auhinna keemias.
+This last example may honestly be characterized (as of today, in 2026) as the greatest biological breakthrough ever achieved by an AI system.
+In 2024, it earned its creators a Nobel Prize in Chemistry.
 
-Et mõista, kuidas selliseid TI mudelid töötavad, on kasulik minna esimeste teadlaste jälgedes, kes mõtlesid tehisintellekti loomisele ja võtsid selleks 
-inspiratsiooni inimajust ja sellest, kuidas me maailma näeme.
+To understand how such AI models work, we can follow in the footsteps of early AI researchers, who took inspiration from human brain 
+and how we see the world.
 
 .. contents::
    :depth: 1
    :local:
 
-==================================================================================
-Inspiratsiooni allikas - inimese aju
-==================================================================================
+=========================================
+Inspiration for AI - human brains
+=========================================
 
-Pikka aega on inimkonda huvitanud küsimused:
+For a long time, humankind has been fascinated by questions like:
 
-* Mis on tarkus?
-* Kuidas me ajud töötavad? 
-* Kas on võimalik aju tööd tehislikult imiteerida?
-* Mis on niiöelda "aju ehitusklotsid"? Ja kuidas nad koos toimivad nii, et me võime kogeda nägemist, lõhnu, või mõtlemist?
+* What is intelligence?
+* How do our brains work?
+* Is it possible to artificially imitate the inner workings of the brain?
+* What are the fundamental building blocks of the brain? 
+* How do these building blocks function together to give rise to such complex phenomena as vision, smell, or logic?
 
-Rakud, mida kutsutakse **neuroniteks**, mängivad olulist osa vastuses kõigile neile küsimustele.
-Ajus on miljardeid neuroneid, mis moodustavad keerukaid võrgustikke, talletades me mälestusi, 
-kujundades me isikuomadusi, suunates me otsuseid, ja töödeldes puudutuse, maitse, nägemise, lõhna ja heli aistinguid 
-(sellest teemast sügavama ülevaate saamiseks loe lähemalt siit: 
+Cells called **neurons** play an important role in answering all of the questions above. 
+In the brain, billions of neurons form complicated networks that encode memories, 
+shape personalities, drive decisions, and process the sensations of touch, taste, sight, smell, and sound 
+(for a deeper overview of this topic, read more at 
 `Khan Academy <https://www.khanacademy.org/science/biology/human-biology/neuron-nervous-system/a/overview-of-neuron-structure-and-function>`_).
 
-Mõned huvitavad faktid neuronite kohta meie ajus ja kehas: 
+Some interesting facts about neurons in our brains and bodies:
 
-* Täiskasvanud inimese aju sisaldab umbes `80 miljardit neuronit <https://academic.oup.com/brain/article/148/3/689/7909879?login=false>`_.
-* Üks neuron võib olla ühendatud kuni 1000-10'000 muu neuroniga.
-* Pikim neuron `inimese kehas <https://en.wikipedia.org/wiki/Sciatic_nerve>`_ on üle meetri pikk (varvastest selgroo alguseni). 
-  Enamik neuroneid (ajus) on siiski alla millimeetri pikkused.
+* An adult human brain contains approximately `80 billion neurons <https://academic.oup.com/brain/article/148/3/689/7909879?login=false>`_.
+* A single neuron may be connected to 1000-10'000 other neurons.
+* The `longest neuron in the human body <https://en.wikipedia.org/wiki/Sciatic_nerve>`_ can be over a meter long (from the bottom of the spine to toes). 
+  However, most neurons in the brain are less than a millimeter in length.
 
-Ka nägemise teeb võimalikuks suur hulk neuroneid, mis moodustavad hiiglasliku võrgustiku.
-Ning kuigi sadadest miljonitest neuronitest koosnevad närvivõrgud on keerulised ja
-neid on raske uurida, on iga üksik neuron iseenesest palju lihtsama ehitusega.
+For example, human vision is made possible by a large number of neurons working together.
+Although neural networks consisting of hundreds of millions neurons are hard to study,
+each individual neuron by itself is (comparatively speaking) much simpler.
 
 .. |unicode1| image:: /images/unicode1.png
 .. |unicode2| image:: /images/unicode2.png
 .. |unicode3| image:: /images/unicode3.png
 .. |unicode4| image:: /images/unicode4.png
 
-Lihtsustatult öeldes töötavad neuronid nii: 
+In simple terms, neurons work like this:
 
-| |unicode1| Nad saavad sisendeid (nii keemilisi kui elektrilisi) mitmest allikast.
-| |unicode2| Need sisendid liidetakse kokku üheks signaaliks.
-| |unicode3| Kui sisendsignaal on piisavalt tugev, edastab neuron väljundsignaali.
-| |unicode4| Väljundisignaal jõuab järgmise neuronini.
+| |unicode1| They receive inputs (chemical and electrical) from multiple sources.
+| |unicode2| Those inputs are combine into a single signal.
+| |unicode3| If the input signals are strong enough, an output signal is fired.
+| |unicode4| The output signal reaches the next neuron (or neurons).
 
-Järgnev skeem demonstreerib neuroni ehitust.
+The following diagram shows how a neuron actually looks like.
 
 .. image:: /images/part2/neuron.png
-   :alt: Bioloogilise neuroni ehitus.
+   :alt: A biological neuron
 
-*Bioloogilise neuroni ehitus. Allikas: Clker-Free-Vector-Images, Pixabay (muudetud).*
+*A biological neuron. Source: Clker-Free-Vector-Images via Pixabay (modified).*
 
-Teadlased said peagi aru, et kuigi aju oma kõigi miljardite neuronitega on hämmastavalt keeruline, 
-on üksikut neuronit matemaatiliselt üsna lihtne kirjeldada.
-Sellele mõttele toetudes tuli `Frank Rosenblatt <https://en.wikipedia.org/wiki/Frank_Rosenblatt>`_ 1957. aastal välja  
-`pertseptroni mudeliga <https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron>`_, mis on lihtsustatud matemaatiline mudel
-neuronist:
+Scientists soon realized that while a brain with billions of neurons is bafflingly complex,
+an individual neuron is surprisingly simple to describe mathematically.
+Building on that idea,
+`Frank Rosenblatt <https://en.wikipedia.org/wiki/Frank_Rosenblatt>`_
+came up in 1957 with the idea of a `perceptron <https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron>`_,
+a simplified mathematical model of a neuron:
 
-| |unicode1| See saab sisendiks väärtused (positiivsed või negatiivsed numbrid).
-| |unicode2| Need sisendid kombineeritakse kokku üheks väärtuseks teatud kaalude abil (sellest on all kirjas lähemalt).
-| |unicode3| Tulemuseks on "1", kui kombineeritud väärtus on positiivne; vastasel juhul on tulemus "0".
-| |unicode4| Väljundväärtus muutub sisendiks järgmisele neuronile (või neuronitele).
+| |unicode1| It receives input values (positive or negative numbers).
+| |unicode2| It combines those values using specific weights (this will be explained more later).
+| |unicode3| It produces “1” if the combined value is positive; otherwise, the output is “0”.
+| |unicode4| The output value becomes an input for the next neuron (or neurons).
 
-TODO: whitespace here. (eng also?)
-
-Järgmine pilt kujutab kõrvuti bioloogilist neuronit ja selle matemaatilist mudelit.
+The following image shows this mathematical model side by side with a biological neuron.
 
 .. image:: /images/part2/neuron_comparison.png
-   :alt: Bioloogiline vs tehislik neuron
+   :alt: Biological neuron vs artificial neuron
 
-*Bioloogiline vs tehislik neuron. Allikas: vasakul - sama, mis eelmine pilt (muudetud); paremal - autori joonis.*
+*Biological neuron vs artificial neuron. Source: left - same as the previous image (modified); right - by author.*
 
-**Tehniline kõrvalmärkus**. *Moodsates närvivõrkudes tehakse sammu* |unicode3| |nbsp| *tavaliselt natuke teisiti kui pertseptroni puhul.
-Täpne meetod selleks (aktiveerimisfunktsioon) sõltub valitud tehisintellekti mudelist. 
-Rohkem näiteid ja matemaatilisi detaile saab lugeda* `siit <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
-
-Sama matemaatilise struktuuri peale on ehitatud valdav osa tänapäeval kasutatavatest närvivõrkudest (sealhulgas LLM mudelid). 
-Üksikult võetuna ei ole neuron (kas bioloogiline või tehislik) eriti võimas; aga kui ühendada 
-nad miljonitest koosnevatesse võrkudesse (++), hakkavad ilmsiks tulema
-üllatavad (++) käitumisviisid, kui neid õigesti treenida (++) (täpsemalt sellest allpool).
-
-TODO: remove eng:
+**A technical remark**. *In modern neural networks, the step* |unicode3| |nbsp| *is usually done a bit differently than in the perceptron model.
+The exact method for doing 
+so (the activation function) differs between various AI models. 
+For more examples and mathematical details,*
+`consult here <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
 
 The same basic mathematical structure for neurons powers the vast majority of neural networks used today (including LLMs). 
 Taken individually, a neuron (either biological or artificial) is not particularly powerful; combine them into networks 
 consisting of millions, and surprising behaviors start to emerge if they are suitably trained (more about this below).
-
-Kui pertseptron 1957. aastal leiutati, lõi see teadlaste hulgas laineid (++).
-Kuid sellel lähenemisel olid omad piirangud. 
-Järgmistes paragrahvides näeme, mis need olid ja kuidas on aja jooksul närvivõrgud arenenud.
-
-TODO: remove eng:
 
 When the perceptron was invented in 1957, it attracted considerable amount of research interest. 
 However, perceptrons also had their limitations. In the next sections, we will see what those were
@@ -595,6 +601,62 @@ All of those steps can be shortly summarized in the following way:
 A visual explainer of a CNN model
 ===================================
 
+-----------------------------------
+
+TODO: fix this
+
+For getting a more “hands-on” experience of exploring how a CNN model works, there is a 
+`website <https://poloclub.github.io/cnn-explainer/>`_, that contains a *visualization* of how a tiny CNN model works.
+
+.. raw:: html
+
+   <embed>
+      <details>
+         <summary>Click here to learn more about that website and how to interact with it.</summary>
+         <p>On that website one can find a tiny model that runs directly in the browser.
+         It accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
+         It demonstrates how a model “sees” an image. Try to upload your own example of one of those 10 classes (e.g., an image of a car).</p>
+         <p></p>
+
+         <ul>
+            <li><em>Convolutional layer</em> - A layer in CNN model where each neuron is connected to all neurons in the previous layer.</li>
+            <li><em>Kernel layer</em> - A layer in CNN model where each neuron is only connected to a small amount of the neurons from 
+            the previous layer, e.g. those that correspond to the closest 3x3 pixels (the <em>kernel</em>).</li>
+            <li><em>ReLU activation</em> - An activation function that maps negative values to 0, but keeps positive values intact. Basically,
+            it blocks negative (inhibitory) signals from propagating further.</li>
+            <li><em>Max pooling</em> - A layer which reduces the image size by replacing each 2x2 block with the maximum value from that block.</li>
+            <li><em>Hyperparameter</em> - Any parameter of the model that is not trained; the machine learning researchers have to 
+            manually choose those instead based on their experience / intuition.</li>
+         </ul>
+      </details>
+   </embed>
+
+<p>Additionally, there is a <a class="reference external" href="https://poloclub.github.io/cnn-explainer/">webpage</a> for exploring what happens
+inside a CNN model. It is a </p>
+
+<p>A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
+definitions for understanding CNNs. That webpage also contains explanations of those concepts, but they are rather technical.</p>
+
+<p>An excellent way to understand something is to observe and tinker with how it works.
+In the case of AI systems, this is usually not something that is easy to do.
+Luckily,
+<a class="reference external" href="https://poloclub.github.io/cnn-explainer/">there is a webpage</a>
+that contains a <em>visual explainer</em> of a CNN model.
+This webpage runs a CNN model called “Tiny VGG” <em>directly in your browser</em>, allowing to upload your own image and
+see the classification model crunching through it before your own eyes.</p>
+
+<p>Notice that this CNN model is quite limited: it only accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
+This is intentional; first, it enables the model to run smoothly in a web browser. Secondly (and more importantly),
+this allows the model to be simple enough to visually illustrate what really happens at each step. Try clicking on different
+steps to get an intuitive understanding of what happens at various steps and how the model “sees” the image.</p>
+
+<p>A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
+definitions for understanding CNNs. I have not explained concepts like <em>convolutional layers</em>, <em>kernel layers</em>, <em>ReLU activations</em>,
+and <em>max pooling</em> that are used in the visual explainer page. If you want to learn those definitions, open the collapsible accordion
+box below. If not, just head directly to the <a class="reference external" href="https://poloclub.github.io/cnn-explainer/">visual explainer page</a> and play with the model.</p>
+
+-----------------------------------
+
 An excellent way to understand something is to observe and tinker with how it works.
 In the case of AI systems, this is usually not something that is easy to do.
 Luckily, 
@@ -714,7 +776,7 @@ that where previously considered the hardest hills to conquer (e.g., mathematics
 more behind in some other areas. However, over time, clever techniques have been developed to address this shortcoming.
 
 =========================================
-Mida on kitsas AI meile andnud?
+What has deep learning given us?
 =========================================
 
 After AlexNet was released in 2012, the field of deep learning experienced an avalanche of renewed interest. 

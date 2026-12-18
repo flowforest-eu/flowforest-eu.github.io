@@ -1,4 +1,4 @@
-.. title: Ülevaade AI arengusuundadest - osa 1/4
+.. title: Ülevaade AI arengusuundadest - osa 1
 .. slug: where-is-ai-heading-part1
 .. date: 2026-08-10 08:22:32 UTC+03:00
 .. tags: 
@@ -11,7 +11,7 @@
 .. raw:: html
 
     <embed>
-      <p class="show_if_not_teaser"; style="display:none;"><em>See postitus on esimene osa 4-osalisest seeriast, mis räägib AI arengusuundadest ja 
+      <p class="show_if_not_teaser"; style="display:none;"><em>See postitus on esimene osa mitmeosalisest seeriast, mis räägib AI arengusuundadest ja 
       trendidest.</em></p>
       <p class="show_if_not_teaser"; style="display:none;"><strong>Märkus</strong>. <em>Enamus mudelitest, mida siin postituses käsitlen, on 
       LLM-d ("Large Language Model", eesti keeles "suur keelemudel"). Kasutan terminit "LLM", kui soovin rõhutada, et räägin just neist; 
