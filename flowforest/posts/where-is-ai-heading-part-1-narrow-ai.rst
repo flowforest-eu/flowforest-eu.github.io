@@ -1,5 +1,5 @@
 .. title: Where is AI heading - part 1: narrow AI
-.. slug: narrow-ai
+.. slug: where-is-ai-heading-part-1-narrow-ai
 .. date: 2026-12-18 2:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 
@@ -11,7 +11,11 @@
 .. |nbsp| unicode:: 0xA0 
    :trim:
 
-**Reading time**: ~20 minutes.
+.. raw:: html
+
+    <embed>
+      <p class="show_if_not_teaser"; style="display:none;"><strong>Reading time</strong>: ~20 minutes.</p>
+    </embed>
 
 In a very broad sense, AI models can be divided into two categories:
 
@@ -21,6 +25,9 @@ In a very broad sense, AI models can be divided into two categories:
 Note that this definition does not focus on how well the AI model performs a task; it focuses on what the model is *intended to do*.
 
 To give a concrete example, any AI model behind a modern chatbot (a *Large Language Model*, or *LLM*) is a general-purpose system.
+
+.. TEASER_END
+
 An example of a narrow AI system would be an *image classifier model*, which has one purpose only - it takes images as input and classifies them
 based on what is present in the image.
 
