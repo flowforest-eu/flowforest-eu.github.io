@@ -1,4 +1,4 @@
-.. title: How long can AI focus?
+.. title: Progress in AI
 .. slug: ai-time-horizons
 .. date: 2026-08-06 08:22:32 UTC+03:00
 .. tags: AI, AI-overview, AI-progress
