@@ -1,6 +1,6 @@
-.. title: Where is AI heading - part 2/4: Narrow AI
-.. slug: where-is-ai-heading-part-2-of-4-narrow-ai
-.. date: 2026-11-16 8:00:59 UTC+02:00
+.. title: Where is AI heading - part 3: How does AI learn?
+.. slug: where-is-ai-heading-part-3-learning-ai
+.. date: 2026-12-17 8:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 
 .. link: 
@@ -11,6 +11,24 @@
 
 .. |nbsp| unicode:: 0xA0 
    :trim:
+
+TODO: Re-factor this.
+
+-------------------
+Keep or throw away?
+
+The next diagram shows a toy example of a 3-layer neural network (the input layer is not counted).
+On the left (red) is an input layer; it is followed by multiple hidden layers (blue).
+The network concludes with an output layer (green), containing a single neuron in this example.
+Of course, this is just a toy example and neural networks nowadays used for practical applications 
+contain more layers and a lot more neurons (typically millions of neurons, or more).
+
+.. image:: /images/part2/neural_net80.png
+   :alt: A simplified illustration of a deep neural network.
+
+*A simplified illustration of a deep neural network. Source: Terra Incognita (modified)*.
+
+-------------------
 
 **Reading time**: ~25 minutes.
 
@@ -582,6 +600,62 @@ All of those steps can be shortly summarized in the following way:
 ===================================
 A visual explainer of a CNN model
 ===================================
+
+-----------------------------------
+
+TODO: fix this
+
+For getting a more “hands-on” experience of exploring how a CNN model works, there is a 
+`website <https://poloclub.github.io/cnn-explainer/>`_, that contains a *visualization* of how a tiny CNN model works.
+
+.. raw:: html
+
+   <embed>
+      <details>
+         <summary>Click here to learn more about that website and how to interact with it.</summary>
+         <p>On that website one can find a tiny model that runs directly in the browser.
+         It accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
+         It demonstrates how a model “sees” an image. Try to upload your own example of one of those 10 classes (e.g., an image of a car).</p>
+         <p></p>
+
+         <ul>
+            <li><em>Convolutional layer</em> - A layer in CNN model where each neuron is connected to all neurons in the previous layer.</li>
+            <li><em>Kernel layer</em> - A layer in CNN model where each neuron is only connected to a small amount of the neurons from 
+            the previous layer, e.g. those that correspond to the closest 3x3 pixels (the <em>kernel</em>).</li>
+            <li><em>ReLU activation</em> - An activation function that maps negative values to 0, but keeps positive values intact. Basically,
+            it blocks negative (inhibitory) signals from propagating further.</li>
+            <li><em>Max pooling</em> - A layer which reduces the image size by replacing each 2x2 block with the maximum value from that block.</li>
+            <li><em>Hyperparameter</em> - Any parameter of the model that is not trained; the machine learning researchers have to 
+            manually choose those instead based on their experience / intuition.</li>
+         </ul>
+      </details>
+   </embed>
+
+<p>Additionally, there is a <a class="reference external" href="https://poloclub.github.io/cnn-explainer/">webpage</a> for exploring what happens
+inside a CNN model. It is a </p>
+
+<p>A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
+definitions for understanding CNNs. That webpage also contains explanations of those concepts, but they are rather technical.</p>
+
+<p>An excellent way to understand something is to observe and tinker with how it works.
+In the case of AI systems, this is usually not something that is easy to do.
+Luckily,
+<a class="reference external" href="https://poloclub.github.io/cnn-explainer/">there is a webpage</a>
+that contains a <em>visual explainer</em> of a CNN model.
+This webpage runs a CNN model called “Tiny VGG” <em>directly in your browser</em>, allowing to upload your own image and
+see the classification model crunching through it before your own eyes.</p>
+
+<p>Notice that this CNN model is quite limited: it only accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
+This is intentional; first, it enables the model to run smoothly in a web browser. Secondly (and more importantly),
+this allows the model to be simple enough to visually illustrate what really happens at each step. Try clicking on different
+steps to get an intuitive understanding of what happens at various steps and how the model “sees” the image.</p>
+
+<p>A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
+definitions for understanding CNNs. I have not explained concepts like <em>convolutional layers</em>, <em>kernel layers</em>, <em>ReLU activations</em>,
+and <em>max pooling</em> that are used in the visual explainer page. If you want to learn those definitions, open the collapsible accordion
+box below. If not, just head directly to the <a class="reference external" href="https://poloclub.github.io/cnn-explainer/">visual explainer page</a> and play with the model.</p>
+
+-----------------------------------
 
 An excellent way to understand something is to observe and tinker with how it works.
 In the case of AI systems, this is usually not something that is easy to do.

@@ -4,31 +4,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Where is AI heading - part 2/4: Narrow AI | FlowForest</title>
+<title>Where is AI heading - part 3: How does AI learn? | FlowForest</title>
 <link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
 <meta name="theme-color" content="#5670d4">
 <meta name="generator" content="Nikola (getnikola.com)">
 <link rel="alternate" type="application/rss+xml" title="RSS (en)" hreflang="en" href="../../rss.xml">
 <link rel="alternate" type="application/rss+xml" title="RSS (et)" hreflang="et" href="../../et/rss.xml">
-<link rel="canonical" href="https://flowforest.eu/posts/where-is-ai-heading-part-2-of-4-narrow-ai/">
+<link rel="canonical" href="https://flowforest.eu/posts/where-is-ai-heading-part-3-learning-ai/">
 <!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><link href="../../assets/css/custom.css" rel="stylesheet" type="text/css">
 <link href="../../assets/css/code.css" rel="stylesheet" type="text/css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="e4abbcea-cef0-4387-913f-b0074cd513de"></script><meta name="author" content="Rauni Lillemets">
 <meta name="robots" content="noindex">
 <meta property="og:site_name" content="FlowForest">
-<meta property="og:title" content="Where is AI heading - part 2/4: Narrow AI">
-<meta property="og:url" content="https://flowforest.eu/posts/where-is-ai-heading-part-2-of-4-narrow-ai/">
-<meta property="og:description" content="Reading time: ~25 minutes.
-In a very broad sense, AI models can be divided into two categories:
+<meta property="og:title" content="Where is AI heading - part 3: How does AI learn?">
+<meta property="og:url" content="https://flowforest.eu/posts/where-is-ai-heading-part-3-learning-ai/">
+<meta property="og:description" content="TODO: Re-factor this.
 
-Narrow AI models, which perform one (or a few) specific functions.
-General-purpose AI models, which are">
+System Message: ERROR/3 (&lt;string&gt;, line 6)
+Missing matching underline for section title overline.
+-------------------
+Keep or throw away?
+
+
+The next diagram shows a toy example ">
 <meta property="og:type" content="article">
-<meta property="article:published_time" content="2026-11-16T08:00:59+02:00">
+<meta property="article:published_time" content="2026-12-17T08:00:59+02:00">
 <meta property="article:tag" content="AI">
 <meta property="article:tag" content="AI-overview">
 <meta property="article:tag" content="narrow-AI">
-<link rel="alternate" hreflang="et" href="../../et/posts/where-is-ai-heading-part-2-of-4-narrow-ai/">
+<link rel="alternate" hreflang="et" href="../../et/posts/where-is-ai-heading-part-3-learning-ai/">
 </head>
 <body>
 <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
@@ -85,7 +89,7 @@ bg-dark
         
 <div class="row">
     <div class="col-md-8">
-        <article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">Where is AI heading - part 2/4: Narrow AI</a></h1>
+        <article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">Where is AI heading - part 3: How does AI learn?</a></h1>
 
         <div class="metadata">
             <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
@@ -93,7 +97,7 @@ bg-dark
             </span></p>
             <p class="dateline">
             <a href="." rel="bookmark">
-            <time class="published dt-published" datetime="2026-11-16T08:00:59+02:00" itemprop="datePublished" title="2026-11-16">2026-11-16</time></a>
+            <time class="published dt-published" datetime="2026-12-17T08:00:59+02:00" itemprop="datePublished" title="2026-12-17">2026-12-17</time></a>
             </p>
             
 
@@ -101,7 +105,20 @@ bg-dark
         
 
     </header><div class="e-content entry-content" itemprop="articleBody text">
-            <p><strong>Reading time</strong>: ~25 minutes.</p>
+            <p>TODO: Re-factor this.</p>
+<aside class="system-message"><p class="system-message-title">System Message: ERROR/3 (<span class="docutils literal">&lt;string&gt;</span>, line 6)</p>
+<p>Missing matching underline for section title overline.</p>
+<pre class="literal-block">-------------------
+Keep or throw away?
+</pre>
+</aside><p>The next diagram shows a toy example of a 3-layer neural network (the input layer is not counted).
+On the left (red) is an input layer; it is followed by multiple hidden layers (blue).
+The network concludes with an output layer (green), containing a single neuron in this example.
+Of course, this is just a toy example and neural networks nowadays used for practical applications
+contain more layers and a lot more neurons (typically millions of neurons, or more).</p>
+<img alt="A simplified illustration of a deep neural network." src="../../images/part2/neural_net80.png"><p><em>A simplified illustration of a deep neural network. Source: Terra Incognita (modified)</em>.</p>
+<hr class="docutils">
+<p><strong>Reading time</strong>: ~25 minutes.</p>
 <p>In a very broad sense, AI models can be divided into two categories:</p>
 <ul class="simple">
 <li><p><strong>Narrow</strong> AI models, which perform one (or a few) specific functions.</p></li>
@@ -536,6 +553,51 @@ All of those steps can be shortly summarized in the following way:</p>
 <li><p>Initialize the model with <strong>random weights</strong>.</p></li>
 <li><p>Run the <strong>training process</strong>.</p></li>
 </ul></section><section id="a-visual-explainer-of-a-cnn-model"><h2><a class="toc-backref" href="#toc-entry-6" role="doc-backlink">A visual explainer of a CNN model</a></h2>
+<hr class="docutils">
+<aside class="system-message"><p class="system-message-title">System Message: WARNING/2 (<span class="docutils literal">&lt;string&gt;</span>, line 593)</p>
+<p>Transition at the start of the section.</p>
+</aside><p>TODO: fix this</p>
+<p>For getting a more “hands-on” experience of exploring how a CNN model works, there is a
+<a class="reference external" href="https://poloclub.github.io/cnn-explainer/">website</a>, that contains a <em>visualization</em> of how a tiny CNN model works.</p>
+<embed><details><summary>Click here to learn more about that website and how to interact with it.</summary><p>On that website one can find a tiny model that runs directly in the browser.
+      It accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
+      It demonstrates how a model “sees” an image. Try to upload your own example of one of those 10 classes (e.g., an image of a car).</p>
+      <p></p>
+
+      <ul>
+<li>
+<em>Convolutional layer</em> - A layer in CNN model where each neuron is connected to all neurons in the previous layer.</li>
+         <li>
+<em>Kernel layer</em> - A layer in CNN model where each neuron is only connected to a small amount of the neurons from
+         the previous layer, e.g. those that correspond to the closest 3x3 pixels (the <em>kernel</em>).</li>
+         <li>
+<em>ReLU activation</em> - An activation function that maps negative values to 0, but keeps positive values intact. Basically,
+         it blocks negative (inhibitory) signals from propagating further.</li>
+         <li>
+<em>Max pooling</em> - A layer which reduces the image size by replacing each 2x2 block with the maximum value from that block.</li>
+         <li>
+<em>Hyperparameter</em> - Any parameter of the model that is not trained; the machine learning researchers have to
+         manually choose those instead based on their experience / intuition.</li>
+      </ul></details></embed><p>&lt;p&gt;Additionally, there is a &lt;a class="reference external" href="<a class="reference external" href="https://poloclub.github.io/cnn-explainer/">https://poloclub.github.io/cnn-explainer/</a>"&gt;webpage&lt;/a&gt; for exploring what happens
+inside a CNN model. It is a &lt;/p&gt;</p>
+<p>&lt;p&gt;A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
+definitions for understanding CNNs. That webpage also contains explanations of those concepts, but they are rather technical.&lt;/p&gt;</p>
+<p>&lt;p&gt;An excellent way to understand something is to observe and tinker with how it works.
+In the case of AI systems, this is usually not something that is easy to do.
+Luckily,
+&lt;a class="reference external" href="<a class="reference external" href="https://poloclub.github.io/cnn-explainer/">https://poloclub.github.io/cnn-explainer/</a>"&gt;there is a webpage&lt;/a&gt;
+that contains a &lt;em&gt;visual explainer&lt;/em&gt; of a CNN model.
+This webpage runs a CNN model called “Tiny VGG” &lt;em&gt;directly in your browser&lt;/em&gt;, allowing to upload your own image and
+see the classification model crunching through it before your own eyes.&lt;/p&gt;</p>
+<p>&lt;p&gt;Notice that this CNN model is quite limited: it only accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
+This is intentional; first, it enables the model to run smoothly in a web browser. Secondly (and more importantly),
+this allows the model to be simple enough to visually illustrate what really happens at each step. Try clicking on different
+steps to get an intuitive understanding of what happens at various steps and how the model “sees” the image.&lt;/p&gt;</p>
+<p>&lt;p&gt;A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
+definitions for understanding CNNs. I have not explained concepts like &lt;em&gt;convolutional layers&lt;/em&gt;, &lt;em&gt;kernel layers&lt;/em&gt;, &lt;em&gt;ReLU activations&lt;/em&gt;,
+and &lt;em&gt;max pooling&lt;/em&gt; that are used in the visual explainer page. If you want to learn those definitions, open the collapsible accordion
+box below. If not, just head directly to the &lt;a class="reference external" href="<a class="reference external" href="https://poloclub.github.io/cnn-explainer/">https://poloclub.github.io/cnn-explainer/</a>"&gt;visual explainer page&lt;/a&gt; and play with the model.&lt;/p&gt;</p>
+<hr class="docutils">
 <p>An excellent way to understand something is to observe and tinker with how it works.
 In the case of AI systems, this is usually not something that is easy to do.
 Luckily,

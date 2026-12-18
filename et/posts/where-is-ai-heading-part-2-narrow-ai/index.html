@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html prefix="og: http://ogp.me/ns# article: http://ogp.me/ns/article#
+" lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is AI heading - part 2: Narrow AI | FlowForest</title>
+<link href="../../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<meta name="theme-color" content="#5670d4">
+<meta name="generator" content="Nikola (getnikola.com)">
+<link rel="alternate" type="application/rss+xml" title="RSS (et)" hreflang="et" href="../../rss.xml">
+<link rel="alternate" type="application/rss+xml" title="RSS (en)" hreflang="en" href="../../../rss.xml">
+<link rel="canonical" href="https://flowforest.eu/et/posts/where-is-ai-heading-part-2-narrow-ai/">
+<!--[if lt IE 9]><script src="../../../../assets/js/html5.js"></script><![endif]--><link href="../../../assets/css/custom.css" rel="stylesheet" type="text/css">
+<link href="../../../assets/css/code.css" rel="stylesheet" type="text/css">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="e4abbcea-cef0-4387-913f-b0074cd513de"></script><meta name="author" content="Rauni Lillemets">
+<link rel="prev" href="../where-is-ai-heading-part1/" title="Ülevaade AI arengusuundadest - osa 1" type="text/html">
+<meta property="og:site_name" content="FlowForest">
+<meta property="og:title" content="Where is AI heading - part 2: Narrow AI">
+<meta property="og:url" content="https://flowforest.eu/et/posts/where-is-ai-heading-part-2-narrow-ai/">
+<meta property="og:description" content="Reading time: ~20 minutes.
+In a very broad sense, AI models can be divided into two categories:
+
+Narrow AI models, which perform one (or a few) specific functions.
+General-purpose AI models, which are">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-18T02:00:59+02:00">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="AI-overview">
+<meta property="article:tag" content="narrow-AI">
+<link rel="alternate" hreflang="en" href="../../../posts/where-is-ai-heading-part-2-narrow-ai/">
+</head>
+<body>
+<a href="#content" class="sr-only sr-only-focusable">Otse peamise sisu juurde</a>
+
+<!-- Menubar -->
+
+<nav class="navbar navbar-expand-md static-top mb-4
+navbar-dark
+bg-dark
+"><div class="container">
+<!-- This keeps the margins nice -->
+        <a class="navbar-brand" href="../../">
+
+            <span id="blog-title">FlowForest</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#bs-navbar" aria-controls="bs-navbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="bs-navbar">
+            <ul class="navbar-nav mr-auto">
+<li class="nav-item">
+<a href="../../archive.html" class="nav-link">Arhiiv</a>
+                </li>
+<li class="nav-item">
+<a href="../../categories/" class="nav-link">Märksõnad</a>
+                </li>
+<li class="nav-item">
+<a href="../../rss.xml" class="nav-link">RSS uudisvoog</a>
+                </li>
+<li class="nav-item">
+<a href="../../pages/about/" class="nav-link">Lühidalt minust</a>
+
+                
+            </li>
+</ul>
+<ul class="navbar-nav navbar-right">
+<li>
+            </li>
+<li class="nav-item"><a href="../../../" rel="alternate" hreflang="en" class="nav-link">English</a></li>
+
+                
+                
+            </ul>
+</div>
+<!-- /.navbar-collapse -->
+    </div>
+<!-- /.container -->
+</nav><!-- End of Menubar --><div class="container" id="content" role="main">
+    <div class="body-content">
+        <!--Body content-->
+        
+        
+        
+<div class="row">
+    <div class="col-md-8">
+        <article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><header><h1 class="p-name entry-title" itemprop="headline name"><a href="." class="u-url">Where is AI heading - part 2: Narrow AI</a></h1>
+
+        <div class="metadata">
+            <p class="byline author vcard p-author h-card"><span class="byline-name fn p-name" itemprop="author">
+                    Rauni Lillemets
+            </span></p>
+            <p class="dateline">
+            <a href="." rel="bookmark">
+            <time class="published dt-published" datetime="2026-12-18T02:00:59+02:00" itemprop="datePublished" title="2026-12-18">2026-12-18</time></a>
+            </p>
+            
+
+        </div>
+        
+
+    </header><div class="e-content entry-content" itemprop="articleBody text">
+            <p><strong>Reading time</strong>: ~20 minutes.</p>
+<p>In a very broad sense, AI models can be divided into two categories:</p>
+<ul class="simple">
+<li><p><strong>Narrow</strong> AI models, which perform one (or a few) specific functions.</p></li>
+<li><p><strong>General-purpose</strong> AI models, which are intended to perform a variety of tasks.</p></li>
+</ul>
+<p>Note that this definition does not focus on how well the AI model performs a task; it focuses on what the model is <em>intended to do</em>.</p>
+<p>To give a concrete example, any AI model behind a modern chatbot (a <em>Large Language Model</em>, or <em>LLM</em>) is a general-purpose system.
+An example of a narrow AI system would be an <em>image classifier model</em>, which has one purpose only - it takes images as input and classifies them
+based on what is present in the image.</p>
+<p>In this post, we will focus on narrow AI models. One may ask: if LLMs are everywhere nowadays, why should we care about narrow AI?</p>
+<p>First of all, for many people the word “AI” has become synonymous with LLMs. I think that this is rather problematic and makes it extremely hard to have meaningful
+public discourse about the risks and benefits of AI systems and their regulation. A lot of valid and difficult questions about LLMs (in particular about
+their safety and alignment) are either non-issues or are much milder for more narrow AI systems.</p>
+<p>Energy efficiency is another major factor. To see why, let's compare how much energy (in
+<a class="reference external" href="https://whateverconverter.com/glossary/joule/">joules</a>)
+it takes to identify the contents of a single image:</p>
+<ul class="simple">
+<li><p>For a typical <strong>narrow</strong> AI system, the energy usage falls in the range of 0.05-2 joules
+(<a class="reference external" href="https://arxiv.org/pdf/2412.09731">more details</a>) - the equivalent of a household LED lightbulb shining for less than 0.1 seconds (essentially, one blink of an LED).</p></li>
+<li><p>For an LLM, the same classification task could be ~200-300 joules (<a class="reference external" href="https://arxiv.org/abs/2311.16863">more details</a>).
+If the answer is given by the LLM in conversational format, the answer can easily be more than 10 times longer, bringing the energy usage to over 3000 joules -
+the LED lightbulb shining for 4 minutes straight.</p></li>
+</ul>
+<p>The difference is mind-blowing: using an LLM for the same task uses <strong>~3000</strong> times more energy!</p>
+<embed><details><summary>Click here for a deep dive - where does the 3000x energy difference come from?</summary><ul class="simple">
+<li><p>A major factor is that the conversational answers take a lot more energy to produce - and LLMs <em>love</em> to be wordy.</p></li>
+      <li><p>Even if the classification result is provided without unnecessary clutter (“A golden retriever sitting on the grass at sunset”), LLMs still build up
+      the answer word by word, using up a considerable amount of energy to produce each word
+      (<em>to be more precise, the answer is built up using chunks of words, called tokens - more about that in the next blog post</em>).</p></li>
+      <li><p>Unlike lightweight traditional models, LLMs require power-hungry GPU clusters to process requests.</p></li>
+      <li><p>The architecture of LLMs is vastly heavier - evaluating their billions of parameters requires far more layer-by-layer
+      computation than a narrow AI system.</p></li>
+      </ul>
+<p style="font-size: 0.8em;">There are many estimates for LLM energy usage in different contexts, some lower and some significantly higher
+      than the source I linked above (which gave an estimate of ~200-300 joules).
+      I chose this source, since it looked at classification tasks specifically and it represented a middle ground between some of the more extreme
+      (both low and high) estimates; the highest estimates reached 10'000 joules.
+      Of course, as model sizes continue to grow, they will become even more energy-intensive.</p>
+   </details></embed><p>For those reasons, I think everyone should keep in mind that:</p>
+<div class="math">
+\begin{equation*}
+AI \neq LLM.
+\end{equation*}
+</div>
+<p>In general, whenever there is a narrow AI model that solves a given task as well as a general-purpose AI model, I recommend
+using the narrow AI model.</p>
+<p>Crucially, narrow AI systems have produced (and continue to produce!) many impressive results. In the section <a class="reference internal" href="#what-has-narrow-ai-given-us">What has narrow AI given us?</a>
+we will look into several examples from Google DeepMind that predate the creation of modern chatbots. Those examples include:</p>
+<ul class="simple">
+<li><p>An AI model that plays the game of Go, which was considered to be nearly impossible for computers to master, since it relies largely on intuition.</p></li>
+<li><p>An AI model that can accurately predict the 3D structure of proteins, which was a major open area of research for 50 years.</p></li>
+</ul>
+<p>This last example may honestly be characterized (as of today, in 2026) as the greatest biological breakthrough ever achieved by an AI system.
+In 2024, it earned its creators a Nobel Prize in Chemistry.</p>
+<p>To understand how such AI models work, we can follow in the footsteps of early AI researchers, who took inspiration from human brain
+and how we see the world.</p>
+<nav class="contents local" id="contents" role="doc-toc"><ul class="simple">
+<li><p><a class="reference internal" href="#inspiration-for-ai-human-brains" id="toc-entry-1">Inspiration for AI - human brains</a></p></li>
+<li><p><a class="reference internal" href="#progress-in-ai-research" id="toc-entry-2">Progress in AI research</a></p></li>
+<li><p><a class="reference internal" href="#human-vision-as-a-neural-network" id="toc-entry-3">Human vision as a neural network</a></p></li>
+<li><p><a class="reference internal" href="#what-has-narrow-ai-given-us" id="toc-entry-4">What has narrow AI given us?</a></p></li>
+<li><p><a class="reference internal" href="#conclusion" id="toc-entry-5">Conclusion</a></p></li>
+</ul></nav><section id="inspiration-for-ai-human-brains"><h2><a class="toc-backref" href="#toc-entry-1" role="doc-backlink">Inspiration for AI - human brains</a></h2>
+<p>For a long time, humankind has been fascinated by questions like:</p>
+<ul class="simple">
+<li><p>What is intelligence?</p></li>
+<li><p>How do our brains work?</p></li>
+<li><p>Is it possible to artificially imitate the inner workings of the brain?</p></li>
+<li><p>What are the fundamental building blocks of the brain?</p></li>
+<li><p>How do these building blocks function together to give rise to such complex phenomena as vision, smell, or logic?</p></li>
+</ul>
+<p>Cells called <strong>neurons</strong> play an important role in answering all of the questions above.
+In the brain, billions of neurons form complicated networks that encode memories,
+shape personalities, drive decisions, and process the sensations of touch, taste, sight, smell, and sound
+(for a deeper overview of this topic, read more at
+<a class="reference external" href="https://www.khanacademy.org/science/biology/human-biology/neuron-nervous-system/a/overview-of-neuron-structure-and-function">Khan Academy</a>).</p>
+<p>Some interesting facts about neurons in our brains and bodies:</p>
+<ul class="simple">
+<li><p>An adult human brain contains approximately <a class="reference external" href="https://academic.oup.com/brain/article/148/3/689/7909879?login=false">80 billion neurons</a>.</p></li>
+<li><p>A single neuron may be connected to 1000-10'000 other neurons.</p></li>
+<li><p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Sciatic_nerve">longest neuron in the human body</a> can be over a meter long (from the bottom of the spine to toes).
+However, most neurons in the brain are less than a millimeter in length.</p></li>
+</ul>
+<p>For example, human vision is made possible by a large number of neurons working together.
+Although neural networks consisting of hundreds of millions neurons are hard to study,
+each individual neuron by itself is (comparatively speaking) much simpler.</p>
+<p>In simple terms, neurons work like this:</p>
+<div class="line-block">
+<div class="line">
+<img alt="unicode1" src="../../../images/unicode1.png"> They receive inputs (chemical and electrical) from multiple sources.</div>
+<div class="line">
+<img alt="unicode2" src="../../../images/unicode2.png"> Those inputs are combine into a single signal.</div>
+<div class="line">
+<img alt="unicode3" src="../../../images/unicode3.png"> If the input signals are strong enough, an output signal is fired.</div>
+<div class="line">
+<img alt="unicode4" src="../../../images/unicode4.png"> The output signal reaches the next neuron (or neurons).</div>
+</div>
+<p>The following diagram shows how a neuron actually looks like.</p>
+<img alt="A biological neuron" src="../../../images/part2/neuron.png"><p><em>A biological neuron. Source: Clker-Free-Vector-Images via Pixabay (modified).</em></p>
+<p>Scientists soon realized that while a brain with billions of neurons is bafflingly complex,
+an individual neuron is surprisingly simple to describe mathematically.
+Building on that idea,
+<a class="reference external" href="https://en.wikipedia.org/wiki/Frank_Rosenblatt">Frank Rosenblatt</a>
+came up in 1957 with the idea of a <a class="reference external" href="https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron">perceptron</a>,
+a simplified mathematical model of a neuron:</p>
+<div class="line-block">
+<div class="line">
+<img alt="unicode1" src="../../../images/unicode1.png"> It receives input values (positive or negative numbers).</div>
+<div class="line">
+<img alt="unicode2" src="../../../images/unicode2.png"> It combines those values using specific weights (this will be explained more later).</div>
+<div class="line">
+<img alt="unicode3" src="../../../images/unicode3.png"> It produces “1” if the combined value is positive; otherwise, the output is “0”.</div>
+<div class="line">
+<img alt="unicode4" src="../../../images/unicode4.png"> The output value becomes an input for the next neuron (or neurons).</div>
+</div>
+<p>The following image shows this mathematical model side by side with a biological neuron.</p>
+<img alt="Biological neuron vs artificial neuron" src="../../../images/part2/neuron_comparison.png"><p><em>Biological neuron vs artificial neuron. Source: left - same as the previous image (modified); right - by author.</em></p>
+<p>The same basic mathematical structure for neurons powers the vast majority of neural networks used today (including LLMs).
+Taken individually, a neuron (either biological or artificial) is not particularly powerful; combine them into networks
+consisting of millions, and surprising behaviors start to emerge if they are suitably trained.</p>
+<div class="indent-group docutils container">
+<p><strong>A technical remark</strong>. <em>In modern neural networks, the step</em> <img alt="unicode3" src="../../../images/unicode3.png"> <em>is usually done differently than in the perceptron model.
+The exact method for doing so (the activation function) differs between various AI models;
+a common example of an activation function is ReLU, which works in the following way:</em></p>
+<ul class="simple">
+<li><p><em>If the value is positive, it is passed on as output;</em></p></li>
+<li><p><em>If the value is negative, the output is 0.</em></p></li>
+</ul>
+<p><em>For more examples of activation functions and mathematical details about them,</em>
+<a class="reference external" href="https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/">consult here</a>.</p>
+</div>
+<p>When the perceptron was invented in 1957, it attracted considerable amount of research interest.
+However, perceptrons also had their limitations. In the next section, we will see what those were
+and how the science of neural networks has evolved over time.</p>
+</section><section id="progress-in-ai-research"><h2><a class="toc-backref" href="#toc-entry-2" role="doc-backlink">Progress in AI research</a></h2>
+<p class="golden_heading"><span>1960s</span></p>
+<p>Early research into neural networks (until the 1960s) encountered significant challenges.
+A fundamental limitation of the perceptron model was that it was a single-layer network - meaning there were no intermediate
+layers of neurons between the inputs and the output.
+In 1969, a book called <a class="reference external" href="https://en.wikipedia.org/wiki/Perceptrons_(book)">Perceptrons</a> demonstrated that
+<em>single-layer networks are fundamentally limited</em>
+(<a class="reference external" href="https://apxml.com/courses/introduction-to-deep-learning/chapter-1-neural-network-foundations/perceptron-limitations">mathematical explanation</a>),
+and noted that there is <em>no known efficient way</em> to train multi-layer networks.</p>
+<p>After that, there were several periods when the interest in AI research waned considerably. Such time periods are now
+called “AI winters” (<a class="reference external" href="https://news.sparkfun.com/7896">see here</a> for more exact historical background).
+However, there were dedicated researchers who kept pushing the boundaries.</p>
+<p class="golden_heading"><span>1980s</span></p>
+<p>A major breakthrough came in the 1980s when
+<a class="reference external" href="https://en.wikipedia.org/wiki/Geoffrey_Hinton">Geoffrey Hinton</a>
+helped demonstrate how a technique called <strong>backpropagation</strong> (a clever mathematical way of applying corrective feedback
+to the layers <em>in reverse order</em>)
+could be used to efficiently train multi-layer networks.
+Nowadays, this approach to multi-layer training is known as <strong>deep learning</strong>.
+<a class="reference external" href="https://en.wikipedia.org/wiki/Yann_LeCun">Yann LeCun</a>
+then took the backpropagation algorithm and applied it to the task of
+<a class="reference external" href="https://en.wikipedia.org/wiki/LeNet">recognizing handwritten digits</a>.
+For this, he used a type of neural net called a <strong>convolutional neural network (CNN)</strong>.</p>
+<p>Remember those concepts (<em>backpropagation, deep learning, CNN</em>) - throughout this blog post, we will come back several times
+to models based on the <em>CNN architecture</em>,
+since CNN models apply to visual data, which makes them great for providing intuitively understandable examples.</p>
+<p>After some progress had been made in the 1980s and 1990s, progress stalled again.
+Looking back, it is clear that one of the reasons was that the computers used then just did not have sufficient computational
+capabilities to train practically useful models.
+AI researchers tended to focus on other types of systems, for example
+carefully hand-crafted <strong>expert systems</strong> which require large amounts of hand-coded expert knowledge
+(<a class="reference external" href="https://en.wikipedia.org/wiki/Expert_system">read more here</a>).
+However, there were three notable figures -
+<a class="reference external" href="https://en.wikipedia.org/wiki/Yoshua_Bengio">Yoshua Bengio</a>,
+Geoffrey Hinton and Yann LeCun, who kept the flame of curiosity regarding deep learning alive
+even when other researchers moved on.
+Over the decades, they collectively supervised 50+ PhD students on various topics.</p>
+<p class="golden_heading"><span>2010s</span></p>
+<p>By the late 2000s, deep learning was seen by the industry mostly as a curious historical relic.
+A breakthrough came from an unexpected place. A researcher named <a class="reference external" href="https://en.wikipedia.org/wiki/Fei-Fei_Li">Fei-Fei Li</a>
+had been working on vision models for several years and had developed
+<a class="reference external" href="https://arstechnica.com/ai/2024/11/how-a-stubborn-computer-scientist-accidentally-launched-the-deep-learning-boom/">an intuition</a>
+that making progress would require a much larger, high-quality training dataset.
+She was also inspired by an
+<a class="reference external" href="http://wexler.free.fr/library/files/biederman%20%281987%29%20recognition-by-components.%20a%20theory%20of%20human%20image%20understanding.pdf">estimate</a>
+by vision scientist Irving Biederman - that the average person
+recognizes roughly 30'000 different kinds of objects.
+With just a few colleagues, limited funding, 2 years of hard work, and a lot of ingenuity, she managed to compile a dataset of <em>14 million images</em>,
+carefully annotated into 22'000 categories, which she named <strong>ImageNet</strong>. She released it in 2009. To help popularize it, she also launched the
+ImageNet competition, where AI systems could compete with each other in the image classification task.</p>
+<p>In 2010 and 2011, winners of the ImageNet competition used techniques that were only slight improvements from the state of the art
+(mostly expert systems).
+In 2012, <a class="reference external" href="https://en.wikipedia.org/wiki/Alex_Krizhevsky">Alex Krizhevsky</a>,
+<a class="reference external" href="https://en.wikipedia.org/wiki/Ilya_Sutskever">Ilya Sutskever</a>,
+and Geoffrey Hinton won the ImageNet competition using an AI system called <strong>AlexNet</strong>, which was an example of
+a Convolutional Neural Network (CNN) - a model architecture that had waited for its time for several decades.
+It crushed the competition with an error rate of just 15%
+(winners of 2010 and 2011 had demonstrated error rates almost twice as large).
+At the same time, the training time for AlexNet was <em>mere days</em> (instead of months, which would have been expected at the time).
+This event was a huge catalyst for the following boom in deep learning (and AI in general).</p>
+<p>So, why had the time to shine now arrived for CNNs, several decades later?
+First of all, the computational capability of computers had improved enormously during those decades.
+Secondly, the researchers behind AlexNet managed to
+efficiently parallelize the training process using GPU chips (commonly known as “<em>graphics cards</em>”).</p>
+<p>After the competition, many people wanted to know answers to questions such as:</p>
+<ul class="simple">
+<li><p>How did AlexNet manage to beat the hand-crafted expert systems by such a large margin?</p></li>
+<li><p>Furthermore, how can a model like CNN even succeed at such a complicated task as image classification?</p></li>
+</ul>
+<p>Scientists demonstrated that after successful training, a CNN model has an interesting property:
+as information moves through subsequent layers,
+<a class="reference external" href="https://arxiv.org/pdf/2108.00107">these layers start to represent increasingly complex concepts</a>.
+Consider how a CNN model processes an image of a clownfish (below):</p>
+<ul class="simple">
+<li><p>earlier layers detect <strong>edges and colors</strong> (e.g., the edge of an orange stripe);</p></li>
+<li><p>following layers start to combine them into texture-like <strong>feature groups</strong> (e.g., an orange-white striped pattern);</p></li>
+<li><p>later layers assemble whole <strong>object parts</strong> (e.g., the fin of a clownfish);</p></li>
+<li><p>final layers combine the parts and their position &amp; orientation to detect the <strong>object class</strong> (“a clownfish”).</p></li>
+</ul>
+<p>Thus, the CNNs manage to utilize one of the central pillars of intelligence: representing complex relationships via a
+combination of simpler relationships.</p>
+<p><strong>A remark</strong>. <em>The AlexNet model has 8 layers and approximately 650'000 neurons.</em></p>
+<img alt="A clownfish." src="../../../images/part2/clownfish30.jpg"><div class="line-block">
+<div class="line"><em>A clownfish. CNNs like AlexNet proved to be efficient at classifying such complex images.</em></div>
+<div class="line"><em>Source: Mark Rosenstein / iNaturalist</em></div>
+<div class="line"><br></div>
+</div>
+<!-- https://fishesofaustralia.net.au/home/species/1275 -->
+<p>In the next section, we will look at the human visual system and how it compares to its artificial counterparts.</p>
+</section><section id="human-vision-as-a-neural-network"><h2><a class="toc-backref" href="#toc-entry-3" role="doc-backlink">Human vision as a neural network</a></h2>
+<p>Human vision is also an example of a neural network,
+<a class="reference external" href="https://pressbooks.atlanticoer-relatlantique.ca/openneuroscience/chapter/chapter-9-sensation-and-perception-the-visual-system/">an engineering marvel</a>
+of the Mother Nature, consisting of ~10 layers of neurons and
+<a class="reference external" href="https://stanford.edu/~wandell/data/papers/2007-Wandell-Encyclopedia.pdf">4-6 billion neurons</a>.</p>
+<p>First, the light hits the cells in the eye; the raw image captured by those cells is heavily compressed (~100x) before it even leaves the eye.</p>
+<embed><details><summary>Click here to read more about what happens in the eye before the information reaches the brain.</summary><p>The image below shows that even the eye itself contains various neural layers,
+      where each layer fulfills a highly specific and crucial function.
+      The image should be read from bottom to top -
+      in the bottom, there are <span class="blue-text">rods</span> and <span class="green-text">cones</span>, which respond to incoming light.
+      Cones handle vision in bright daylight, while rods
+      take over in low light and at night.
+      After receiving the light, the signal passes through various layers of neurons (illustrated by the diagram),
+      until it reaches the <em>optic nerve</em> (in the top), which takes
+      the visual information to the brain for further processing.</p>
+      <img alt="Neural layers in the eye" src="../../images/part2/eye-visual-system.png"><p><em>The five neural layers in the eye. Source: Open Neuroscience Initiative (modified)</em></p>
+      <!-- https://pressbooks.atlanticoer-relatlantique.ca/openneuroscience/chapter/chapter-9-sensation-and-perception-the-visual-system/ -->
+      <p>There are 120 million rods and 6 million cones in the human eye.
+      The raw image captured by those rods and cones is heavily compressed before it ever leaves the eye.
+      For example, the <em>retinal ganglion cells</em> (<span class="cyan-text">cyan</span> in the above image) act like a biological image compression algorithm.</p>
+      <p>The visual information travels via the optic nerve to the brain.
+      The optic nerve consists of roughly 1.2 million nerve fibers - you can think of it as a 1.2 megapixel cable carrying data
+      from your eye to your brain.
+      Yet, human vision feels like a crisp, high-definition panorama rather than a blurry snapshot. How is that possible?
+      The secret is that your eyes are constantly making tiny, rapid micro-movements, and your brain seamlessly stitches
+      those samples together.
+      Furthermore, your eye's sharpest focus is restricted to a tiny central spot; if your entire field of vision had that same high-density
+      packing of photoreceptors, your eye would effectively capture a
+      <a class="reference external" href="https://clippingexpertasia.com/blog/human-eye-resolution-explained-megapixels-fps-vision">576 megapixel image</a>.</p>
+   </details></embed><p>After that, the information is sent via the optic nerve to the brain - where a chain
+of neural layers gradually turns raw signals into meaning. This follows a pattern we already observed with CNNs like AlexNet:</p>
+<ul class="simple">
+<li><p>Layer 1: organizes <strong>visual information</strong>;</p></li>
+<li><p>Layer 2: detects <strong>low-level features</strong>: orientation, edges, and lines;</p></li>
+<li><p>Layer 3: combines simple edges into <strong>basic shapes</strong> and textures;</p></li>
+<li><p>Layer 4: processes <strong>complex shapes</strong> and geometric forms;</p></li>
+<li><p>Layer 5: detects <strong>whole objects</strong>, faces, and abstract concepts, e.g., recognizing a dog, a car, or a number.</p></li>
+</ul>
+<embed><details><summary>Click here for technical information and clarifications about those layers.</summary><ul class="simple">
+<li><p>Layer 1: <em>LGN layer</em></p></li>
+      <li><p>Layer 2: <em>V1 layer</em></p></li>
+      <li><p>Layer 3: <em>V2 layer</em></p></li>
+      <li><p>Layer 4: <em>V4 layer</em></p></li>
+      <li><p>Layer 5: <em>IT cortex</em> (this might technically be considered to be 2 layers)</p></li>
+      </ul>
+<p>For more detailed overview of the various layers and their functions, see
+      <a class="reference external" href="https://people.csail.mit.edu/pulkitag/data/cnn_mimics_brain.pdf">here</a>
+      and <a class="reference external" href="https://en.wikipedia.org/wiki/Visual_system#System_overview">here</a>.</p>
+      <p style="font-size: 0.8em;">Disclaimer for biologists: since I am not a neuroscientist, the above description may contain oversimplifications or errors.
+      However, the general principle should still be correct and serves to illustrate that subsequent layers represent increasingly
+      complex patterns. The full description of how the visual cortex works
+      also involves looping effects, complex time-dependent processes, and some layers fulfilling multiple functions; my description
+      is a simplification of a complex process. I also glossed over layers of V3, V5, and V6, since they primarily handle motion and spatial
+      processing, whereas our focus here is on what happens when a person views static images.</p>
+   </details></embed><p>Having completed the tour to the human brain and neural networks, lets now consider what has narrow AI given us so far.</p>
+</section><section id="what-has-narrow-ai-given-us"><h2><a class="toc-backref" href="#toc-entry-4" role="doc-backlink">What has narrow AI given us?</a></h2>
+<p>After AlexNet was released in 2012, the field of deep learning experienced an avalanche of renewed interest.
+Progress was made (using various deep learning techniques) in areas such as speech recognition, image generation,
+image classification, and machine translation.</p>
+<p>One of the major sources for innovation in that time period was a company called DeepMind
+(founded in 2010 by <a class="reference external" href="https://en.wikipedia.org/wiki/Demis_Hassabis">Demis Hassabis</a>,
+<a class="reference external" href="https://en.wikipedia.org/wiki/Shane_Legg">Shane Legg</a>,
+and <a class="reference external" href="https://en.wikipedia.org/wiki/Mustafa_Suleyman">Mustafa Suleyman</a>;
+acquired by Google in 2014).
+I would like to mention 3 areas where they successfully applied deep learning methods.</p>
+<section id="playing-1980s-computer-games"><h3>Playing 1980s computer games</h3>
+<p>When DeepMind was founded, Demis Hassabis looked for ways of expanding the technique of deep learning to a wider array of contexts.
+For this, computer games proved to be a useful medium.</p>
+<p>In 2014, DeepMind
+<a class="reference external" href="https://deepmind.google/blog/deep-reinforcement-learning/">published research</a>
+about a model (<strong>DQN</strong> - “deep Q-learning”) that could learn to play a wide range of classical 1980s computer games
+(such as Pong, Breakout or Space Invaders) without having any prior description about how those games work.
+Instead, they used deep learning methods, letting the model learn by trying to play the games -
+providing the game's screen as an input (and the game's score) to the model at every frame.
+Model could only interact with the game by choosing which keys to press.</p>
+<p>Initially, the model starts out by “pressing” random keys at times. Throughout the training, models
+accidentally stumble on tactics which increase the chances of achieving a high score and the corresponding weights in the network
+get <strong>reinforced</strong>.
+In machine learning, this is called <strong>reinforcement learning</strong> - the network takes actions and is scored based on the result
+(the score, in this case).</p>
+<p>This is a crucial point that distinguishes it from learning that relies on pre-defined ground truth - which is called <strong>supervised learning</strong>.
+The model AlexNet, which we considered above, is an example of supervised learning.
+Using supervised learning in the context of Atari games would be impossible - it would mean that humans would have to manually
+judge a large portion of <em>all possible game states</em>. In that sense, reinforcement learning is much more flexible - it just requires
+a well-defined goal (like the game's score) that can be optimized.</p>
+<p>This also means that in the case of reinforcement learning, the model might find solutions that humans did not anticipate or
+were not aware of. Here is a video of how this happened in the game of Breakout - model discovered a
+<a class="reference external" href="https://www.youtube.com/watch?v=TmPfTpjtdgg">nice strategy</a>
+that the team in DeepMind had not been aware of.</p>
+</section><section id="alphago"><h3>AlphaGo</h3>
+<p>After the
+<a class="reference external" href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov">dramatic chess matches</a>
+between
+<a class="reference external" href="https://en.wikipedia.org/wiki/Garry_Kasparov">Garry Kasparov</a>
+and a computer algorithm named Deep Blue (developed by IBM) in 1996 and 1997,
+chess engines continued to improve. Chess players slowly came to accept that machines are and will remain superior to human players.
+The game of Go, however, was a different story - until 2015, the strongest computer programs played at intermediate level at best.
+The board size is huge (19x19) and the number of possible games is staggering (that number has 173 digits). The difference with chess is
+that it is much harder to assess a position and say who is in the lead; the advantages become clear only in the end-game, where
+the score is solidified. Playing the game requires relying significantly more on one's intuition and experience.</p>
+<p>DeepMind
+<a class="reference external" href="https://research.google/blog/alphago-mastering-the-ancient-game-of-go-with-machine-learning/">developed AlphaGo</a>
+using a combination of machine learning and tree search techniques, combined with extensive training,
+both from human and computer play. It is fascinating that the models that they trained for playing Go were CNNs -
+the same architecture that AlexNet used. However, this time the inputs to the models were states of Go games, not images.</p>
+<p>In order to not make this post any longer than strictly necessary, I leave the choice to you -
+feel free to read the technical details of how AlphaGo works at a technical level, or skip it.</p>
+<embed><details><summary>Click here to read how Deepmind trained two CNN models for playing Go.</summary><p>DeepMind trained two CNN models for playing Go.
+      The first neural network, the <strong>policy network</strong>, predicts the next move, and is used to narrow the search
+      to consider only the moves most likely to lead to a win. The second neural network, the <strong>value network</strong>, is
+      then used to reduce the depth of the search tree - estimating
+      the winner in each position instead of searching all the way to the end of the game.</p>
+      <p>They started by training the policy network, which predicts the next move.
+      It was initially trained by using <em>supervised learning</em> on 30 million moves from games played by human experts,
+      until it could predict the human move ~57% of the time.
+      After that, the policy network was improved by reinforcement learning - AlphaGo played thousands of games with itself
+      and used the game's final result (win or loss) as the <em>goal function</em> to reinforce the weights behind the strategies that
+      consistently lead to winning.</p>
+      <p>This policy network was then used to train a <em>value network</em> via reinforcement learning and self-play.
+      The obtained value networks were able to evaluate any Go position and estimate the eventual winner with high reliability -
+      a problem so hard it was previously
+      <a class="reference external" href="https://www.sciencedirect.com/science/article/pii/S0004370201001217">believed to be impossible to be solved by a computer</a>.
+      For a more in-depth description, I recommend to read either their
+      <a class="reference external" href="https://research.google/blog/alphago-mastering-the-ancient-game-of-go-with-machine-learning/">blog post</a> or
+      <a class="reference external" href="http://www.nature.com/nature/journal/v529/n7587/full/nature16961.html">paper in Nature</a>.</p>
+   </details></embed><p>In 2016, AlphaGo played a match against
+<a class="reference external" href="https://en.wikipedia.org/wiki/Lee_Sedol">Lee Sedol</a>,
+one of the best Go players in the world - and won 4:1.
+There is an <a class="reference external" href="https://www.youtube.com/watch?v=WXuK6gekU1Y">excellent movie</a> on YouTube which captures the dramatic events and the effect it
+had on how Go is played.
+It also gives some nice visual explanations of the technology behind the breakthrough.</p>
+</section><section id="alphafold"><h3>AlphaFold</h3>
+<p>In recent years, leaders of frontier labs have talked a lot about how LLMs could cure cancer in the future. In a longer time span, this may be true;
+but in a shorter time span one has to keep in mind that although AI can help with suggesting new drug candidates or biological experiments,
+some of the steps can not be so easily side-stepped, like clinical testing and obtaining regulatory approval for drugs.</p>
+<p>At the same time, we already have one incredible biological breakthrough from narrow AI in an area that had seen
+only limited progress in 50 years - protein folding.
+The problem's statement sounds innocent enough: given a protein, what 3D shape does this protein molecule take?
+Proteins consist of 22 different amino acids; those can be thought of as “universal LEGO bricks” that the body uses for various purposes.
+The role of the proteins is largely determined by the 3D shape that they take (which in turn is determined by which amino acids repel and attract each
+other). Here are some examples for illustrative purposes:</p>
+<ul class="simple">
+<li><p>keratin, <em>long rod-like shape</em> - important component of hair;</p></li>
+<li><p>collagen, <em>long triple helix shape</em> - gives strength to bones, tendons, and ligaments;</p></li>
+<li><p>hemoglobin (a protein that additionally contains iron), <em>a basket-like shape</em> - transports oxygen into cells;</p></li>
+<li><p>antibodies (immunoglobulin), <em>Y-shape</em> - each antibody attaches to a different target (e.g., a microbe or an infected cell) so that the
+immune system knows to attack that target.</p></li>
+</ul>
+<img alt="4 proteins (keratin, collagen, hemoglobin, antibodies)" src="../../../images/part2/4proteins70.png"><p><em>3D structures of</em>
+<a class="reference external" href="https://www.rcsb.org/structure/6EC0">keratin</a>,
+<a class="reference external" href="https://www.rcsb.org/structure/1CAG">collagen</a>,
+<a class="reference external" href="https://www.rcsb.org/structure/2HHB">hemoglobin</a>, and
+<a class="reference external" href="https://www.rcsb.org/structure/1IGT">immunoglobulin</a>.
+<em>Source: RCSB Protein Data Bank</em></p>
+<p>Protein folding was an active research area since 1971, and by end of 2022,
+<a class="reference external" href="https://www.rcsb.org/news/639b9e337f8444f313d20414">scientists had identified 3D shapes for 200 thousand proteins</a>.
+Previously, it could take a student their whole PhD study to determine the 3D structure of a <em>single protein</em>.
+In 2018, DeepMind introduced a specialized deep learning model called
+<a class="reference external" href="https://deepmind.google/blog/alphafold-using-ai-for-scientific-discovery/">AlphaFold</a>
+for the protein folding problem, and it turned out to be hugely successful.
+AlphaFold predicts the 3D structure that the protein takes, which can then be verified both mathematically and by physical
+observation. Throughout the years, the precision of their AI models continued to improve.
+By 2022, they had achieved a milestone - they had mapped the 3D shape of <em>200 million</em> proteins, virtually
+<a class="reference external" href="https://deepmind.google/blog/alphafold-reveals-the-structure-of-the-protein-universe/">every protein known to exist in nature</a>.
+They had taken what took people years and tens of thousands of dollars via experimental methods,
+and turned it into something that the AI could do in seconds for a negligible cost.</p>
+<p>For this achievement, Demis Hassabis and
+<a class="reference external" href="https://en.wikipedia.org/wiki/John_M._Jumper">John Jumper</a>
+were awarded the
+<a class="reference external" href="https://www.nobelprize.org/prizes/chemistry/2024/summary/">Nobel Prize in Chemistry for AlphaFold</a> in October 2024.</p>
+<p>There is an excellent <a class="reference external" href="https://www.youtube.com/watch?v=P_fHJIYENdI">video overview from Veritaserium channel</a> about AlphaFold.
+Alternatively, one can read technical details from
+<a class="reference external" href="https://deepmind.google/blog/alphafold-using-ai-for-scientific-discovery/">DeepMind blog</a>.</p>
+</section></section><section id="conclusion"><h2><a class="toc-backref" href="#toc-entry-5" role="doc-backlink">Conclusion</a></h2>
+<p>The main takeaways I want to leave to you, the reader:</p>
+<ul class="simple">
+<li><p>Although AI systems have been originally been built on ideas borrowed from human brains, they are still very much different. And it is not
+necessary for AI systems to blindly imitate human brains.</p></li>
+<li><p>There exists a large variety of different AI systems, both narrow and general-purpose. Being able to distinguish between them is a starting point for
+any public discussion about both the benefits and risks.</p></li>
+<li><p>AI models are not magic - by learning the basic principles that they operate on, it is possible to have much more meaningful and deeper
+conversations. This is also why it is crucial for politicians and lawmakers to educate themselves about the basic principles.</p></li>
+</ul>
+<p>Although we covered a lot of ground in this post, this overview really just scratches the surface of all the research done over the decades
+into various AI systems. In the next blog post, we will look into a crucial question: “<em>How does the learning process work for AI models?</em>”</p>
+<hr class="docutils">
+<p style="margin-bottom: 0.5rem; text-indent: 1rem">Recognizing their contribution to the field of AI, Yoshua Bengio, Geoffrey Hinton and Yann LeCun
+were awarded the
+<a class="reference external" href="https://awards.acm.org/about/2018-turing">2018 Turing Award</a>
+for:</p>
+<blockquote cite="https://awards.acm.org/about/2018-turing" style="margin-top: 0px;">
+   <p>  “conceptual and engineering breakthroughs that have made deep neural networks a critical component of computing.”</p>
+</blockquote>
+<hr class="docutils">
+<embed><div class="ai-disclaimer">
+   <b>Disclaimer of AI usage</b>:
+   <ul>
+<li>AI was used to find additional sources for this post; all sources were manually verified before citing.</li>
+   <li>AI was used to simplify some of the more complex &amp; technical concepts (e.g. regarding human vision).</li>
+   <li>AI was used in the final proof-reading process for pointing out improvement possibilities, but not for re-writing text.</li>
+   <li>AI was NOT used to generate or propose text directly.</li>
+</ul>
+   Total contribution of AI in terms of effort during the process: 5-10%
+   </div>
+</embed></section>
+</div>
+            <aside class="postpromonav"><nav><ul itemprop="keywords" class="tags">
+<li><a class="tag p-category" href="../../categories/ai/" rel="tag">AI</a></li>
+            <li><a class="tag p-category" href="../../categories/ai-overview/" rel="tag">AI-overview</a></li>
+            <li><a class="tag p-category" href="../../categories/narrow-ai/" rel="tag">narrow-AI</a></li>
+        </ul>
+<ul class="pager hidden-print">
+<li class="previous">
+                <a href="../where-is-ai-heading-part1/" rel="prev" title="Ülevaade AI arengusuundadest - osa 1">Eelmine postitus</a>
+            </li>
+        </ul></nav></aside><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML" integrity="sha384-3lJUsx1TJHt7BA4udB5KPnDrlkO8T6J6v/op7ui0BbCjvZ9WqV4Xm6DTP6kQ/iBH" crossorigin="anonymous"></script><script type="text/x-mathjax-config">
+        MathJax.Hub.Config({tex2jax: {inlineMath: [['$latex ','$'], ['\\(','\\)']]}});
+        </script></article>
+</div>
+    <aside class="col-md-4 blog-sidebar"><div id="sidebar-toc-container" class="sidebar-module mb-3" style="display: none;">
+            <h4>Sisukord</h4>
+            <div id="sidebar-toc-slot"></div>
+        </div>
+    </aside>
+</div>
+
+    
+
+
+
+        <!--End of body content-->
+
+        <footer id="footer"><span id="footer_author">Autor: <a href="mailto:rauni.lillemets@gmail.com">Rauni Lillemets</a> –</span> <span id="footer_nikola">Jookseb <a href="https://getnikola.com" rel="nofollow">Nikola</a> blogimootoril</span> <br><span id="footer_license">Saadavaks tehtud litsentsi alusel: <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>   
+<a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+<img alt="Creative Commons License BY-NC-SA" style="border-width:0; margin-bottom:12px;" src="https://i.creativecommons.org/l/by-nc-sa/4.0/88x31.png"></a></span>
+            
+            
+        </footer>
+</div>
+</div>
+
+
+        <script src="../../../assets/js/all-nocdn.js"></script><script>
+    baguetteBox.run('div#content', {
+        ignoreClass: 'islink',
+        captions: function(element){var i=element.getElementsByTagName('img')[0];return i===undefined?'':i.alt;}});
+    </script><script>
+document.addEventListener("DOMContentLoaded", function () {
+    // Find the TOC generated natively by Python-Markdown inside the post
+    const generatedToc = document.getElementById("contents");
+    const sidebarContainer = document.getElementById("sidebar-toc-container");
+    const sidebarSlot = document.getElementById("sidebar-toc-slot");
+
+    // If all elements exist, move the TOC into the sidebar and show it
+    if (generatedToc && sidebarContainer && sidebarSlot) {
+        sidebarSlot.appendChild(generatedToc);
+        sidebarContainer.style.display = "block";
+    } else {
+        return;
+    }
+
+    // Scroll-tracking to highlight the active heading section
+    const tocLinks = sidebarSlot.querySelectorAll("a.reference.internal");
+    if (tocLinks.length === 0) return;
+
+    tocLinks.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href");
+            const targetElem = document.querySelector(targetId);
+            if (targetElem) {
+                // Smooth scroll to heading
+                targetElem.scrollIntoView({ behavior: "instant", block: "start" });
+                
+                // Do not update URL hash.
+                // history.pushState(null, null, targetId);
+            }
+        });
+    });
+
+    const targets = Array.from(tocLinks).map(link => {
+        const targetId = link.getAttribute("href");
+        return {
+            link: link,
+            heading: document.querySelector(targetId)
+        };
+    }).filter(item => item.heading !== null);
+
+    function updateActiveToc() {
+        const scrollPos = window.scrollY + 250;
+        let activeIndex = -1; // By default, no entry is selected
+
+        for (let i = 0; i < targets.length; i++) {
+            if (targets[i].heading.offsetTop <= scrollPos) {
+                activeIndex = i;
+            } else {
+                break;
+            }
+        }
+
+        tocLinks.forEach((link, idx) => {
+            link.classList.toggle("active", idx === activeIndex);
+        });
+    }
+
+    window.addEventListener("scroll", updateActiveToc, { passive: true });
+    updateActiveToc();
+});
+</script>
+</body>
+</html>

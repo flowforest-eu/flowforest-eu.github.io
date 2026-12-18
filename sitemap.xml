@@ -15,11 +15,11 @@
  </url>
  <url>
   <loc>https://flowforest.eu/archive.html</loc>
-  <lastmod>2026-11-25T19:20:00Z</lastmod>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/categories/</loc>
-  <lastmod>2026-11-25T19:20:00Z</lastmod>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/categories/ai-overview/</loc>
@@ -42,6 +42,10 @@
   <lastmod>2026-11-25T19:20:00Z</lastmod>
  </url>
  <url>
+  <loc>https://flowforest.eu/categories/narrow-ai/</loc>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
+ </url>
+ <url>
   <loc>https://flowforest.eu/et/</loc>
   <lastmod>2026-11-25T19:20:00Z</lastmod>
  </url>
@@ -51,11 +55,15 @@
  </url>
  <url>
   <loc>https://flowforest.eu/et/archive.html</loc>
-  <lastmod>2026-11-25T19:20:00Z</lastmod>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/et/categories/</loc>
-  <lastmod>2026-11-25T19:20:00Z</lastmod>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://flowforest.eu/et/categories/ai-overview/</loc>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/et/categories/ai-progress/</loc>
@@ -72,6 +80,10 @@
  <url>
   <loc>https://flowforest.eu/et/categories/intro/</loc>
   <lastmod>2026-11-25T19:20:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://flowforest.eu/et/categories/narrow-ai/</loc>
+  <lastmod>2026-12-18T03:10:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/et/pages/about/</loc>
@@ -94,9 +106,22 @@
   <xhtml:link rel="alternate" hreflang="en" href="https://flowforest.eu/pages/theming/" />
  </url>
  <url>
+  <loc>https://flowforest.eu/et/posts/original-where-is-ai-heading-part-2-of-4-narrow-ai/</loc>
+  <lastmod>2026-11-25T19:20:00Z</lastmod>
+ </url>
+ <url>
   <loc>https://flowforest.eu/et/posts/purpose-of-blog/</loc>
   <lastmod>2026-11-25T19:20:00Z</lastmod>
   <xhtml:link rel="alternate" hreflang="en" href="https://flowforest.eu/posts/purpose-of-blog/" />
+ </url>
+ <url>
+  <loc>https://flowforest.eu/et/posts/where-is-ai-heading-part-2-narrow-ai/</loc>
+  <lastmod>2026-12-17T21:43:00Z</lastmod>
+  <xhtml:link rel="alternate" hreflang="en" href="https://flowforest.eu/posts/where-is-ai-heading-part-2-narrow-ai/" />
+ </url>
+ <url>
+  <loc>https://flowforest.eu/et/posts/where-is-ai-heading-part-2-of-4-narrow-ai/</loc>
+  <lastmod>2026-11-25T19:20:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/et/posts/where-is-ai-heading-part1/</loc>
@@ -121,9 +146,21 @@
   <lastmod>2026-11-25T19:20:00Z</lastmod>
  </url>
  <url>
+  <loc>https://flowforest.eu/posts/original-where-is-ai-heading-part-2-of-4-narrow-ai/</loc>
+  <lastmod>2026-11-25T19:20:00Z</lastmod>
+ </url>
+ <url>
   <loc>https://flowforest.eu/posts/purpose-of-blog/</loc>
   <lastmod>2026-11-25T19:20:00Z</lastmod>
   <xhtml:link rel="alternate" hreflang="et" href="https://flowforest.eu/et/posts/purpose-of-blog/" />
+ </url>
+ <url>
+  <loc>https://flowforest.eu/posts/where-is-ai-heading-part-2-narrow-ai/</loc>
+  <lastmod>2026-12-17T21:43:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://flowforest.eu/posts/where-is-ai-heading-part-2-of-4-narrow-ai/</loc>
+  <lastmod>2026-11-25T19:20:00Z</lastmod>
  </url>
  <url>
   <loc>https://flowforest.eu/posts/where-is-ai-heading-part1/</loc>

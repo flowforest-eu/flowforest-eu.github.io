@@ -1,17 +1,16 @@
-.. title: Ülevaade AI arengusuundadest - osa 1/4
+.. title: Ülevaade AI arengusuundadest - osa 1
 .. slug: where-is-ai-heading-part1
 .. date: 2026-08-10 08:22:32 UTC+03:00
-.. tags: 
+.. tags: AI, AI-progress
 .. category: 
 .. link: 
 .. description: 
 .. type: text
-.. tags: AI, AI-progress
 
 .. raw:: html
 
     <embed>
-      <p class="show_if_not_teaser"; style="display:none;"><em>See postitus on esimene osa 4-osalisest seeriast, mis räägib AI arengusuundadest ja 
+      <p class="show_if_not_teaser"; style="display:none;"><em>See postitus on esimene osa mitmeosalisest seeriast, mis räägib AI arengusuundadest ja 
       trendidest.</em></p>
       <p class="show_if_not_teaser"; style="display:none;"><strong>Märkus</strong>. <em>Enamus mudelitest, mida siin postituses käsitlen, on 
       LLM-d ("Large Language Model", eesti keeles "suur keelemudel"). Kasutan terminit "LLM", kui soovin rõhutada, et räägin just neist; 
@@ -33,6 +32,22 @@ Et saada selgemat ülevaadet, tuleb olukorda vaadata kaugemalt ning üle pikema 
 See on täpselt see, mida organisatsioon `METR <https://metr.org/>`_ (mittetulunduslik uurimisinstituut Californias) on oma uurimistöös teinud. 
 
 .. TEASER_END
+
+.. raw:: html
+
+    <embed>
+      <div class="info_block">
+         <p>Pärast selle postituse kirjutamist 
+         <a class="reference external" href="https://metr.org/time-horizons/">teatas METR</a>,
+         et nad enam ei uuenda <strong>ülesannete läbimise ajahorisondi</strong> graafikut, millest see käesolev postitus räägib.</p>
+         <p>Seejärel 
+         <a class="reference external" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update">avaldasid nad 2026. aasta novembris</a>
+         uue analüüsi koos uuendatud graafikuga. Et saada tervikpilti, soovitan ma:
+         <ul><li>lugeda esmalt käesolevat postitust, et saada aru kontekstist;</li>
+         <li>seejärel lugeda nende värsket analüüsi.</li>
+         </p>
+      </div>
+    </embed>
 
 .. contents::
    :depth: 1
@@ -236,11 +251,7 @@ kus ta kirjeldab täpsemalt, mida saab uuringu tulemustest järeldada ja mida mi
 Kui on soov rohkem teada saada
 =================================
 
-Ma soovitan salvestada `METR ajahorisondi graafiku leht <https://metr.org/time-horizons/>`_ enda järjehoidjatesse 
-ja vaadata seda aeg-ajalt, et näha, kuidas AI valdkond areneb. METR on lubanud uuendada seda lehte, kui avaldatakse uusi suure potentsiaaliga mudeleid,
-või kui nad lisavad uusi teste enda andmestikku.
-
-Veel üks hea põhjus lugeda METR ajahorisondi lehte on see, et seal 
+Ma soovitan lugeda `METR ajahorisondi graafiku lehte <https://metr.org/time-horizons/>`_, sest seal 
 on ära toodud "`Korduma Kippuvad Küsimused <https://metr.org/time-horizons/#frequently-asked-questions>`_" 
 (ingl. k. *Frequently Asked Questions*), mis täpsustavad mitmeid olulisi aspekte antud mõõdiku kohta.
 Näiteks on seal ära toodud vastused sellistele küsimustele (soovitan vajadusel kasutada tõlget):

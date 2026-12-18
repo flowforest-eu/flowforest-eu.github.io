@@ -1,4 +1,4 @@
-.. title: Where is AI heading - part 1/4
+.. title: Where is AI heading - part 1
 .. slug: where-is-ai-heading-part1
 .. date: 2026-08-06 08:22:32 UTC+03:00
 .. tags: AI, AI-overview, AI-progress
@@ -11,7 +11,7 @@
 .. raw:: html
 
     <embed>
-      <p class="show_if_not_teaser"; style="display:none;"><em>This is the first part of a 4-post series. See end of this post for a peek 
+      <p class="show_if_not_teaser"; style="display:none;"><em>This is the first part of a multi-post series. See end of this post for a peek 
       into the topics we will be covering later.</em></p>
       <p class="show_if_not_teaser"; style="display:none;"><strong>Note</strong>. <em>Most of the models we are discussing in this post are 
       LLMs (Large Language Models). We will say 'LLM' when speaking about
@@ -32,6 +32,22 @@ relative stagnation. In order to get a clearer view, one must zoom out and look 
 This is exactly what was done by `METR <https://metr.org/>`_ (a non-profit research institute in California). 
 
 .. TEASER_END
+
+.. raw:: html
+
+    <embed>
+      <div class="info_block">
+         <p>After I wrote this blog post, 
+         <a class="reference external" href="https://metr.org/time-horizons/">METR announced</a>
+         that they will not further update the <strong>time horizon graph</strong> that this blog post focuses on.</p>
+         <p>However, in
+         <a class="reference external" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update">November 2026 they announced</a>
+         an update, which provides an updated version of that graph. To get the full picture, I recommend:
+         <ul><li>to first read this blog post (“<em>Where is AI heading - part 1</em>”) to understand the context;</li>
+         <li>then to read their updated assessment about AI capabilities.</li>
+         </p>
+      </div>
+    </embed>
 
 .. contents::
    :depth: 1
@@ -223,12 +239,9 @@ METR) has put out some `notes to clarify <https://metr.org/notes/2026-01-22-time
 If you want to learn more
 ==========================
 
-I recommend to bookmark `METR time horizons page <https://metr.org/time-horizons/>`_ and review
-it from time to time to see how the field is progressing - METR will keep updating it when new notable models are released and when they add new tests
-to their data sets.
-
-Another reason to read their webpage is that I skipped over several important caveats to keep the length of this blog post reasonable.
-So I recommend reviewing the "`Frequently Asked Questions <https://metr.org/time-horizons/#frequently-asked-questions>`_" section of the time horizons page 
+I skipped over several important caveats from `METR time horizons page <https://metr.org/time-horizons/>`_ to keep the length of this blog 
+post reasonable.
+I recommend reviewing the "`Frequently Asked Questions <https://metr.org/time-horizons/#frequently-asked-questions>`_" section of the time horizons page 
 and read their answers to clarifying questions such as:
 
 * Does “time horizon” mean the length of time that current AI agents can act autonomously?
@@ -246,7 +259,7 @@ METR also has tons of other research as well on their webpage; additionally, the
 What's next?
 =====================
 
-The title of this post was "Where is AI heading - part 1/4". This is because while we focused on how coherence of LLMs
+The title of this post was "Where is AI heading - part 1". This is because while we focused on how coherence of LLMs
 is increasing over time, there are other fundamental shortcomings of LLMs that need to be explored as well:
 
 * even after all the progress, LLMs often fail in surprising ways at tasks that are trivial to humans;

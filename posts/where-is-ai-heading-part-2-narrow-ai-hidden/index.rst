@@ -1,6 +1,6 @@
-.. title: Where is AI heading - part 2/4: Narrow AI
-.. slug: original-where-is-ai-heading-part-2-of-4-narrow-ai
-.. date: 2026-11-16 8:00:59 UTC+02:00
+.. title: Ülevaade AI arengusuundadest - osa 2: Kitsas AI
+.. slug: where-is-ai-heading-part-2-narrow-ai-hidden
+.. date: 2026-12-18 2:00:59 UTC+02:00
 .. tags: AI, AI-overview, narrow-AI
 .. category: 
 .. link: 
@@ -12,118 +12,174 @@
 .. |nbsp| unicode:: 0xA0 
    :trim:
 
-.. role:: blue-text
-.. role:: green-text
-.. role:: cyan-text
-.. role:: small-text
+TODO: remove "hidden" from slug.
 
-Initially I planned to use this second post to dive straight into Large Language Models (LLMs).
-However, I quickly realized that a better approach would be to start by explaining the foundation 
-and building blocks related to deep learning in general, and only then (in the next blog post) 
-to dive into LLMs and the transformer architecture.
+TODO: pooleks jagada.
 
-In order to make the examples more visual, I will base this post on image classification models. 
-These models are relatively easy to intuitively grasp 
-and they are also very illustrative for concepts that we will need later on. 
-On the way, we will touch a bit on the history
-of the AI as a field. 
+**Lugemisaeg**: ~25 minutit.
 
-**Reading time**: ~30 minutes.
+TODO: TI või AI???
+
+Üldiselt saab TI (tehisintellekt, ingl. k. *AI*) süsteeme jagada kahte kategooriasse:
+
+* **Kitsale ülesandele keskenduv** tehisintellekt (TODO) (inglise keeles - *narrow AI*).
+* **??** tehisintellekt (TODO) (inglise keeles - *general-purpose AI*)
+
+Lühiduse mõttes kasutame edaspidi mõisteid **kitsas TI** ja **laiapõhjaline TI**.
+
+Iga juturobot (*chatbot*) ning selle taga olev suur keelemudel (*large language model*, ehk *LLM*) liigitub laiapõhjalise TI kategooria alla; (++)
+Kitsa TI näiteks võib tuua mudeli, mis tegeleb piltidelt objektide tuvastamisega.
+
+Selle postituses keskendume me kitsale TI-le. 
+Siinkohal võib tekkida küsimus: kui tänapäeval kasutatakse igal pool laialdaselt suuri keelemudeleid, miks siis enam üldse kitsast TI-d vaja on?
+
+Esiteks on selle erisuse sissetoomine vajalik sellepärast, et paljude inimeste jaoks on "TI" (või "AI") saanud sünonüümiks suurte keelemudelite ehk LLM-dega.
+See on problemaatiline, sest see muudab raskeks sisukate arutelude pidamise TI süsteemide ja nende regulatsiooni kohta. (++)
+Paljud olulised ja keerulised küsimused suurte keelemudelite kohta, sealhulgas nende turvalisuse ja joondatuse (ingl. k. *alignment*) kohta muutuvad sisuliselt
+olematuks (või on palju kergemini lahendatavad), kui neid küsimusi vaadelda kitsa TI kontekstis.
+
+Teine oluline faktor on energiatarbimise efektiivsus. Selleks võrdleme energia hulka (mõõtühik on `džaul <https://et.wikipedia.org/wiki/D%C5%BEaul>`_),
+mis kulub, et tuvastada pildi sisu ühelt pildilt:
+
+* Tüüpilise kitsa AI mudeli korral jääb energiakasutus vahemikku 0.05-2 džauli (`rohkem infot <https://arxiv.org/pdf/2412.09731>`) - selle energiaga saab tüüpiline kodune LED principle
+  põleda vähem kui 0.1 sekundit.
+* Suure keelemudeli korral võib samale objektituvastuse ülesandele kuluda ~200-300 džauli (`rohkem infot <https://arxiv.org/abs/2311.16863>`_). Kui LLM poolt antud vastus on antud
+  jutustavas või pikalt kirjeldavas formaadis, võib energikasutus kasvada üle 3000 džauli - energiakogus, mida kodune LED pirn tarbiks 4 minuti jooksul.
+
+Erinevus on mõtlemapanev - suur keelemudel kasutab sama ülesande täitmiseks ära **3000** korda rohkem energiat!
+
+.. raw:: html
+
+   <embed>
+      <details>
+         <summary>Vajuta siia, et saada teada rohkem - kust tuleb 3000-kordne erinevus energia tarbimises?</summary>
+         <ul class="simple">
+         <li><p>Üks olulistest faktoritest on see, et jutustava vastuse loomine kulutab rohkem energiat - ja keelemudelitele meeldib vastata pikalt ja lohisevalt.</p></li>
+         <li><p>Isegi, kui keelemudeli vastus on antud lühidalt ning ilma ebavajaliku mürata, peavad keelemudelid siiski vastuse üles ehitama 
+         järk-järgult, kasutades energiat iga sõna loomisel (++) (selle kohta on pikemalt juttu järgmises postituses).</p></li>
+         <li><p>Keelemudelite arhitektuur on raskekaalulisem - nende miljardite parameetrite töötlemine vajab oluliselt rohkem arvutusvõimsust iga kihi 
+         juures kui kitsad AI süsteemid.
+         </ul>
+         <p style="font-size: 0.8em;">Keelemudelite energikasutuse jaoks on antud erinevaid hinnanguid, mõned madalamad ja mõned oluliselt suuremad kui see artikkel, 
+         millele ma viitasin (mis andis hinnanguks 200-300 džauli).
+         Ma valisin selle artikli, sest see keskendus just pildituvastuse ülesandele ning ta antud hinnang oli mõistlikus tasakaalus teiste, ekstreemsemate hinnangute vahel
+         (kõige suuremad hinnangud keelemudelite energiakasutuse kohta küündisid 10'000 džaulini).</p>
+      </details>
+   </embed>
+
+TODO: veel põhjuseid, seletusi?
+
+Nendel põhjustel soovitan ma kõigil pidada meeles, et (++)
+
+.. math::
+
+  TI \neq LLM.   
+
+Nendel põhjustel soovitaksin ma alati valida kitsa AI mudeli olukorras, kus sama tulemust on võimalik saavutada nii kitsa TI mudeliga kui ka laiapõhjalise AI mudeliga. (++)
+
+Oluline on märkida, et kitsad AI mudelid on saavutanud (ja jätkavad saavutamist) mitmeid muljetavaldavaid tulemusi. Peatükis `Mida on kitsas AI meile andnud?`_
+vaatleme me mitmeid näiteid Google DeepMind poolt, mis eelnevad moodsate juturobotite leiutamisele:
+
+* TI mudel, mis oskab mängida Go mängu professionaalsel tasemel - ülesanne, mida arvati olevat võimatu arvutitele, kuna Go mäng rajaneb suuresti intuitsioonil.
+* TI mudel, mis oskab suure täpsusega ennustada valkude 3D struktuuri - probleem, mis oli üldisel kujul lahendamata 50 aastat.
+
+Seda viimast näidet võib täna (2026. aastal) liialdamata nimetada suurimaks bioloogiliseks läbimurdeks, mida tehisintellekt on saavutanud. 2024. aastal
+said selle loojad selle töö eest Nobeli auhinna keemias.
+
+Et mõista, kuidas selliseid TI mudelid töötavad, on kasulik minna esimeste teadlaste jälgedes, kes mõtlesid tehisintellekti loomisele ja võtsid selleks 
+inspiratsiooni inimajust ja sellest, kuidas me maailma näeme.
 
 .. contents::
    :depth: 1
    :local:
 
-.. 
-   The following timeline high-lights some of the key events in the history of AI: TODO
+==================================================================================
+Inspiratsiooni allikas - inimese aju
+==================================================================================
 
-..
-   https://timeline.knightlab.com/
+Pikka aega on inimkonda huvitanud küsimused:
 
-..
-   ++ AlphaStar master StarCraft II.
+* Mis on tarkus?
+* Kuidas me ajud töötavad? 
+* Kas on võimalik aju tööd tehislikult imiteerida?
+* Mis on niiöelda "aju ehitusklotsid"? Ja kuidas nad koos toimivad nii, et me võime kogeda nägemist, lõhnu, või mõtlemist?
 
-**Important note**: *if you first scroll through this post, you will see some complex-looking images. Don't be put off by those!
-Those are mostly provided for illustrative purposes - I will do my best to explain everything in simple and understandable terms.*
-
-=========================================
-Inspiration for AI - human brains
-=========================================
-
-For a long time, humankind has been fascinated by questions as:
-
-* What is intelligence?
-* How do our brains work?
-* Is it possible to artifically imitate the inner workings of the brain?
-* What are the fundamental building blocks of the brain? 
-* How do these building blocks function together to give rise to such complex phenomena as vision, smell, or logic?
-
-Cells called **neurons** play an important role in answering all of the questions above. 
-In the brain, millions of neurons form complicated networks that encode memories, 
-shape personalities, drive decisions, and process the sensations of touch, taste, sight, smell, and sound 
-(for deeper overview of this topic, read more at 
+Rakud, mida kutsutakse **neuroniteks**, mängivad olulist osa vastuses kõigile neile küsimustele.
+Ajus on miljardeid neuroneid, mis moodustavad keerukaid võrgustikke, talletades me mälestusi, 
+kujundades me isikuomadusi, suunates me otsuseid, ja töödeldes puudutuse, maitse, nägemise, lõhna ja heli aistinguid 
+(sellest teemast sügavama ülevaate saamiseks loe lähemalt siit: 
 `Khan Academy <https://www.khanacademy.org/science/biology/human-biology/neuron-nervous-system/a/overview-of-neuron-structure-and-function>`_).
 
-Some interesting facts about neurons in our brains and bodies:
+Mõned huvitavad faktid neuronite kohta meie ajus ja kehas: 
 
-* An adult human brain contains approximately `80 billion neurons <https://academic.oup.com/brain/article/148/3/689/7909879?login=false>`_.
-* A single neuron may be connected to 1000-10000 other neurons.
-* The `longest neuron in human body <https://en.wikipedia.org/wiki/Sciatic_nerve>`_ can be over a meter long (from bottom of spine to toes). However, most neurons in brain are less than a millimeter in length.
+* Täiskasvanud inimese aju sisaldab umbes `80 miljardit neuronit <https://academic.oup.com/brain/article/148/3/689/7909879?login=false>`_.
+* Üks neuron võib olla ühendatud kuni 1000-10'000 muu neuroniga.
+* Pikim neuron `inimese kehas <https://en.wikipedia.org/wiki/Sciatic_nerve>`_ on üle meetri pikk (varvastest selgroo alguseni). 
+  Enamik neuroneid (ajus) on siiski alla millimeetri pikkused.
 
-Human vision is made possible by a large number of neurons working in unison.
-Although neural networks consisting of hundreds of millions neurons are hard to research,
-each individual neuron by itself is (comparatively speaking) much simpler.
+Ka nägemise teeb võimalikuks suur hulk neuroneid, mis moodustavad hiiglasliku võrgustiku.
+Ning kuigi sadadest miljonitest neuronitest koosnevad närvivõrgud on keerulised ja
+neid on raske uurida, on iga üksik neuron iseenesest palju lihtsama ehitusega.
 
 .. |unicode1| image:: /images/unicode1.png
 .. |unicode2| image:: /images/unicode2.png
 .. |unicode3| image:: /images/unicode3.png
 .. |unicode4| image:: /images/unicode4.png
 
-In simple terms, neurons work like this:
+Lihtsustatult öeldes töötavad neuronid nii: 
 
-| |unicode1| They receive inputs (chemical and electrical) from multiple sources.
-| |unicode2| They combine those inputs into a single signal.
-| |unicode3| If the signal is strong enough, they fire an output signal.
-| |unicode4| The output signal reaches the next neuron (or neurons).
+| |unicode1| Nad saavad sisendeid (nii keemilisi kui elektrilisi) mitmest allikast.
+| |unicode2| Need sisendid liidetakse kokku üheks signaaliks.
+| |unicode3| Kui sisendsignaal on piisavalt tugev, edastab neuron väljundsignaali.
+| |unicode4| Väljundisignaal jõuab järgmise neuronini.
 
-The following image shows how a neuron actually looks under the microscope.
+Järgnev skeem demonstreerib neuroni ehitust.
 
 .. image:: /images/part2/neuron.png
-   :alt: A biological neuron
+   :alt: Bioloogilise neuroni ehitus.
 
-*A biological neuron. Source: Clker-Free-Vector-Images via Pixabay (modified).*
+*Bioloogilise neuroni ehitus. Allikas: Clker-Free-Vector-Images, Pixabay (muudetud).*
 
-Scientists working in this field realized that an individual neuron is not that difficult to describe mathematically.
-Building on that idea,
-`Frank Rosenblatt <https://en.wikipedia.org/wiki/Frank_Rosenblatt>`_
-came up in 1957 with the idea of a `perceptron <https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron>`_,
-a simplified mathematical model of a neuron:
+Teadlased said peagi aru, et kuigi aju oma kõigi miljardite neuronitega on hämmastavalt keeruline, 
+on üksikut neuronit matemaatiliselt üsna lihtne kirjeldada.
+Sellele mõttele toetudes tuli `Frank Rosenblatt <https://en.wikipedia.org/wiki/Frank_Rosenblatt>`_ 1957. aastal välja  
+`pertseptroni mudeliga <https://www.simplilearn.com/tutorials/deep-learning-tutorial/perceptron>`_, mis on lihtsustatud matemaatiline mudel
+neuronist:
 
-| |unicode1| It receives input values (positive or negative numbers).
-| |unicode2| It combines those values using specific weights (this will be explained more later).
-| |unicode3| It produces "1" if the combined value is positive; otherwise, the output is "0".
-| |unicode4| The output value becomes an input for the next neuron (or neurons).
+| |unicode1| See saab sisendiks väärtused (positiivsed või negatiivsed numbrid).
+| |unicode2| Need sisendid kombineeritakse kokku üheks väärtuseks teatud kaalude abil (sellest on all kirjas lähemalt).
+| |unicode3| Tulemuseks on "1", kui kombineeritud väärtus on positiivne; vastasel juhul on tulemus "0".
+| |unicode4| Väljundväärtus muutub sisendiks järgmisele neuronile (või neuronitele).
 
-The following image shows this mathematical model side by side with a biological neuron.
+TODO: whitespace here. (eng also?)
+
+Järgmine pilt kujutab kõrvuti bioloogilist neuronit ja selle matemaatilist mudelit.
 
 .. image:: /images/part2/neuron_comparison.png
-   :alt: Biological neuron vs artificial neuron
+   :alt: Bioloogiline vs tehislik neuron
 
-*Biological neuron vs artificial neuron. Source: same as the previous image (modified)*
+*Bioloogiline vs tehislik neuron. Allikas: vasakul - sama, mis eelmine pilt (muudetud); paremal - autori joonis.*
 
-**A technical remark**. *In modern neural networks, the step* |unicode3| |nbsp| *is usually done a bit differently than in the perceptron model.
-The exact method for doing 
-so (the activation function) differs between various AI models. We will provide just one example of an activation function, since it will become
-useful later. It is called* **ReLU**:
+**Tehniline kõrvalmärkus**. *Moodsates närvivõrkudes tehakse sammu* |unicode3| |nbsp| *tavaliselt natuke teisiti kui pertseptroni puhul.
+Täpne meetod selleks (aktiveerimisfunktsioon) sõltub valitud tehisintellekti mudelist. 
+Rohkem näiteid ja matemaatilisi detaile saab lugeda* `siit <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
 
-* *If input is negative, output is "0"; otherwise, output is equal to the input.*
+Sama matemaatilise struktuuri peale on ehitatud valdav osa tänapäeval kasutatavatest närvivõrkudest (sealhulgas LLM mudelid). 
+Üksikult võetuna ei ole neuron (kas bioloogiline või tehislik) eriti võimas; aga kui ühendada 
+nad miljonitest koosnevatesse võrkudesse (++), hakkavad ilmsiks tulema
+üllatavad (++) käitumisviisid, kui neid õigesti treenida (++) (täpsemalt sellest allpool).
 
-*For many examples of activation functions used in modern neural networks,*
-`see here <https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/>`_.
+TODO: remove eng:
 
 The same basic mathematical structure for neurons powers the vast majority of neural networks used today (including LLMs). 
 Taken individually, a neuron (either biological or artificial) is not particularly powerful; combine them into networks 
-consisting of millions, and surprising behaviours start to emerge if they are suitably trained (more about this below).
+consisting of millions, and surprising behaviors start to emerge if they are suitably trained (more about this below).
+
+Kui pertseptron 1957. aastal leiutati, lõi see teadlaste hulgas laineid (++).
+Kuid sellel lähenemisel olid omad piirangud. 
+Järgmistes paragrahvides näeme, mis need olid ja kuidas on aja jooksul närvivõrgud arenenud.
+
+TODO: remove eng:
 
 When the perceptron was invented in 1957, it attracted considerable amount of research interest. 
 However, perceptrons also had their limitations. In the next sections, we will see what those were
@@ -134,60 +190,76 @@ Human vision as a neural network
 ==================================
  
 A fundamental limitation of the perceptron model was that it was a single-layer network - meaning there were no intermediate 
-layers of neurons between the inputs and the output. Contrast that with the 
+layers of neurons between the inputs and the output. Contrast that with 
 `human vision <https://pressbooks.atlanticoer-relatlantique.ca/openneuroscience/chapter/chapter-9-sensation-and-perception-the-visual-system/>`_, 
 where there are ~10 layers of neurons, from the cells receiving the light impulses to the neurons 
 in the brain that correspond to a concept, like seeing a cat.
 
-I think that thinking about human vision is an extremely useful way for getting an intuitive understanding of why neural networks are so
-powerful. Because of this, we will do a small de-tour into how the eye and brain work together. It is not necessary to remember all of the
-technical terms - rather, I recommend to focus on getting an intuitive understanding of what happens between those milliseconds where the light
-enters your eye and your brain recognizes *what do you see*.
+First, the light hits the cells in the eye; the raw image captured by those cells is heavily compressed (~100x) before it even leaves the eye.
 
-The next image is intended to demonstrate that the human eye contains several neural layers, 
-where each layer fulfils a highly specific and crucial function. 
-The image should be read from bottom to top - 
-in the bottom, there are :blue-text:`rods` and :green-text:`cones`, which respond to incoming light. 
-Cones handle vision in bright daylight, while rods
-take over in low light and at night. 
-After receiving the light, the signal passes through various layers of neurons (illustrated by the diagram), 
-until it reaches the *optic nerve* (in the top), which takes 
-the visual information to the brain for further processing.
+.. raw:: html
 
-.. image:: /images/part2/eye-visual-system.png
-   :alt: Neural layers in the eye
+   <embed>
+      <details>
+         <summary>Click here to read more about what happens in the eye before the information reaches the brain</summary>
+         <p>The image below shows the even the eye itself contains various neural layers,
+         where each layer fulfills a highly specific and crucial function.
+         The image should be read from bottom to top -
+         in the bottom, there are <span class="blue-text">rods</span> and <span class="green-text">cones</span>, which respond to incoming light.
+         Cones handle vision in bright daylight, while rods
+         take over in low light and at night.
+         After receiving the light, the signal passes through various layers of neurons (illustrated by the diagram),
+         until it reaches the <em>optic nerve</em> (in the top), which takes
+         the visual information to the brain for further processing.</p>
+         <img alt="Neural layers in the eye" src="../../images/part2/eye-visual-system.png"><p><em>The five neural layers in the eye. Source: Open Neuroscience Initiative (modified)</em></p>
+         <!-- https://pressbooks.atlanticoer-relatlantique.ca/openneuroscience/chapter/chapter-9-sensation-and-perception-the-visual-system/ -->
+         <p>There are 120 million rods and 6 million cones in the human eye.
+         The raw image captured by those rods and cones is heavily compressed before it ever leaves the eye.
+         For example, the <em>retinal ganglion cells</em> (<span class="cyan-text">cyan</span> in the above image) act like a biological image compression algorithm.</p>
+         <p>The visual information travels via the optic nerve to the brain.
+         The optic nerve consists of roughly 1.2 million nerve fibers - you can think of it as a 1.2 megapixel cable carrying data
+         from your eye to your brain.
+         Yet, human vision feels like a crisp, high-definition panorama rather than a blurry snapshot. How is that possible?
+         The secret is that your eyes are constantly making tiny, rapid micro-movements, and your brain seamlessly stitches  
+         those samples together.
+         Furthermore, your eye's sharpest focus is restricted to a tiny central spot; if your entire field of vision had that same high-density
+         packing of photoreceptors, your eye would effectively capture a 
+         <a class="reference external" href="https://clippingexpertasia.com/blog/human-eye-resolution-explained-megapixels-fps-vision">576 megapixel image</a>.</p>
+      </details>
+   </embed>
 
-*The five neural layers in the eye. Source: Open Neuroscience Initiative (modified)*
+After that, the information is sent via the optic nerve to the brain - where a chain 
+of neural layers gradually turns raw signals into meaning:
 
-..
-   https://pressbooks.atlanticoer-relatlantique.ca/openneuroscience/chapter/chapter-9-sensation-and-perception-the-visual-system/
+* Layer 1: organizes **visual information**; 
+* Layer 2: detects **low-level features**: orientation, edges, and lines;
+* Layer 3: combines simple edges into **basic shapes** and textures;
+* Layer 4: processes **complex shapes** and geometric forms;
+* Layer 5: detects **whole objects**, faces, and abstract concepts, e.g., recognizing a dog, a car, or a number.
 
-There are 120 million rods and 6 million cones in the human eye. 
-The raw image captured by those rods and cones is heavily compressed before it ever leaves the eye. 
-For example, the *retinal ganglion cells* (:cyan-text:`cyan` in the above image) act like a biological image compression algorithm.
+.. raw:: html
 
-The visual information travels via the optic nerve to the brain. 
-The optic nerve consists of ~1.2 million optic nerve fibers - you might think of it as an 1.2 megapixel camera cable.
-However, human vision feels much better than a picture taken by a 1.2 megapixel camera. 
-Curiously, there are some 
-`absolutely fascinating reasons for this <https://clippingexpertasia.com/blog/human-eye-resolution-explained-megapixels-fps-vision>`_.
-
-Now, lets focus on what happens with the visual information after it arrives in the brain - this will be extremely useful in 
-understanding the operating principles of neural networks later on.
-
-In the brain, the information is processed via a series of neural layers (*no need to remember their exact names, those are just 
-for background info*).
-What is crucial is that each layer **builds upon** the previous layer and **represents** increasingly complex features:
-
-1. layer: organizes **visual information** (*technically: "LGN layer"*);
-2. layer: detects **low-level features**: orientation, edges, and lines (*technically: "V1 layer"*);
-3. layer: combines simple edges into **basic shapes** and textures (*technically: "V2 layer"*);
-4. layer: processes **complex shapes** and geometric forms (*technically: "V4 layer"*);
-5. layer: detects **whole objects**, faces, and abstract concepts, e.g., reckognizing a dog, a car, or a number (*technically, 1 or 2 layers: "IT cortex"*).
-
-For more detailed overview of the various layers and their functions, see 
-`here <https://people.csail.mit.edu/pulkitag/data/cnn_mimics_brain.pdf>`_
-and `here <https://en.wikipedia.org/wiki/Visual_system#System_overview>`_.
+   <embed>
+      <details>
+         <summary>Click here for clarifications about those layers</summary>
+         <ul class="simple">
+         <li><p>Layer 1: <em>LGN layer</em></p></li>
+         <li><p>Layer 2: <em>V1 layer</em></p></li>
+         <li><p>Layer 3: <em>V2 layer</em></p></li>
+         <li><p>Layer 4: <em>V4 layer</em></p></li>
+         <li><p>Layer 5: <em>IT cortex</em> (this might technically be considered to be 2 layers)</p></li>
+         </ul>
+         <p>For more detailed overview of the various layers and their functions, see
+         <a class="reference external" href="https://people.csail.mit.edu/pulkitag/data/cnn_mimics_brain.pdf">here</a>
+         and <a class="reference external" href="https://en.wikipedia.org/wiki/Visual_system#System_overview">here</a>.</p>
+         <p style="font-size: 0.8em;">Disclaimer for biologists: since I am not a neuroscientist, the above description may contain oversimplifications or errors. 
+         However, the general principle should still be correct and serves to illustrate that subsequent layers represent increasingly
+         complex patterns. The full description of how the visual cortex works
+         also involves looping effects, complex time-dependent processes, and some layers fulfilling multiple functions; my description
+         is a simplification of a complex process. I also glossed over layers of V3, V5, and V6, since they primarily handle motion and spatial
+         processing, whereas our focus here is on what happens when a person views static images.</p>
+      </details>
+   </embed>
 
 Similar principles also apply for AI systems: 
 
@@ -195,56 +267,11 @@ Similar principles also apply for AI systems:
 * The number of layers in an AI model must be sufficient so that complex features or concepts can be 
   represented. However, increasing the number of layers also increases the training time.
 
-.. raw:: html
-
-    <embed>
-        <p style="font-size: 0.8em;">Disclaimer for biologists: since I am not a neuroscientist, the above description may contain oversimplifications or errors. 
-        However, the general principle should still be correct and serves to illustrate the subsequent layers represent increasingly
-        complex patterns. The full description of how the visual cortex works
-        also involves looping effects, complex time-dependent processes, and some layers fulfilling multiple functions; my description
-        is a simplification of a complex process. I also glossed over layers of V3, V5, and V6, since they primarily handle motion and spatial
-        processing, whereas our focus here is on what happens when a person views static images.</p>
-    </embed>
-
-==========================
-Progress in AI research    
-==========================
-
-Now that we have gained a grain of intuition about how the neural networks can represent complex patterns and relations, lets travel back in 
-time and continue where we left off.
-
-Early research into neural networks (until 1960s) encountered significant challenges.
-As mentioned above, those neural networks were primarily confined to single-layer architectures.
-Also, the research initially lacked a strong theoretical foundation.
-In 1969, a book called `Perceptrons <https://en.wikipedia.org/wiki/Perceptrons_(book)>`_ demonstrated that 
-*single-layer networks are fundamentally limited* 
-(`mathematical explanation <https://apxml.com/courses/introduction-to-deep-learning/chapter-1-neural-network-foundations/perceptron-limitations>`_), 
-and noted that there is *no known efficient way* to train multi-layer networks.
-
-After that, there were several periods when the interest in AI research waned considerably. Such time periods are now
-called "AI winters" (`see here <https://news.sparkfun.com/7896>`_ for more exact historical background).
-However, there were dedicated researchers who regardless kept pushing the boundaries.
-
-A major breakthrough came in the 1980s when 
-`Geoffrey Hinton <https://en.wikipedia.org/wiki/Geoffrey_Hinton>`_ 
-helped demonstrate how a technique called **backpropagation** (a clever mathematical way of applying corrective feedback 
-to the layers in reverse order)
-could be used to efficiently train multi-layer networks. 
-Nowadays, this approach to multi-layer training is known as **deep learning**.
-`Yann LeCun <https://en.wikipedia.org/wiki/Yann_LeCun>`_
-then took the backpropagation algorithm and applied it to the task of 
-`recognizing handwritten digits <https://en.wikipedia.org/wiki/LeNet>`_.
-For this, he used a type of neural net called **convolutional neural network (CNN)**.
-
-Remember those concepts (*backpropagation, deep learning, CNN*) - throughout this blog post, we will come back several times 
-to models based on the *CNN architecture*,
-since CNN models apply to visual data, which makes them great for providing intuitively understandable examples.
-
 The next diagram shows a toy example of a 3-layer neural network (the input layer is not counted).
 On the left (red) is an input layer; it is followed by multiple hidden layers.
 The network concludes with an output layer, containing a single neuron in this example (green).
 Of course, this is just a toy example and neural networks nowadays used for practical applications 
-contain a lot more of neurons (typically millions, or more).
+contain more layers and a lot more neurons (typically millions of neurons, or more).
 
 .. image:: /images/part2/neural_net80.png
    :alt: A simplified illustration of a deep neural network.
@@ -254,7 +281,49 @@ contain a lot more of neurons (typically millions, or more).
 ..
    https://blog.christianperone.com/tag/scikit-learn/
 
-After some progress had been made in 1980s and 1990s, progress stalled again. 
+==========================
+Progress in AI research    
+==========================
+
+Now that we have gained a grain of intuition about how the neural networks can represent complex patterns and relations, let's travel back in 
+time and continue where we left off.
+
+.. raw:: html   
+
+   <p class="golden_heading"><span>1960s</span></p>
+
+Early research into neural networks (until the 1960s) encountered significant challenges.
+As mentioned above, those neural networks were primarily confined to single-layer architectures.
+Also, the research initially lacked a strong theoretical foundation.
+In 1969, a book called `Perceptrons <https://en.wikipedia.org/wiki/Perceptrons_(book)>`_ demonstrated that 
+*single-layer networks are fundamentally limited* 
+(`mathematical explanation <https://apxml.com/courses/introduction-to-deep-learning/chapter-1-neural-network-foundations/perceptron-limitations>`_), 
+and noted that there is *no known efficient way* to train multi-layer networks.
+
+After that, there were several periods when the interest in AI research waned considerably. Such time periods are now
+called “AI winters” (`see here <https://news.sparkfun.com/7896>`_ for more exact historical background).
+However, there were dedicated researchers who kept pushing the boundaries.
+
+.. raw:: html   
+
+   <p class="golden_heading"><span>1980s</span></p>
+
+A major breakthrough came in the 1980s when 
+`Geoffrey Hinton <https://en.wikipedia.org/wiki/Geoffrey_Hinton>`_ 
+helped demonstrate how a technique called **backpropagation** (a clever mathematical way of applying corrective feedback 
+to the layers *in reverse order*)
+could be used to efficiently train multi-layer networks. 
+Nowadays, this approach to multi-layer training is known as **deep learning**.
+`Yann LeCun <https://en.wikipedia.org/wiki/Yann_LeCun>`_
+then took the backpropagation algorithm and applied it to the task of 
+`recognizing handwritten digits <https://en.wikipedia.org/wiki/LeNet>`_.
+For this, he used a type of neural net called a **convolutional neural network (CNN)**.
+
+Remember those concepts (*backpropagation, deep learning, CNN*) - throughout this blog post, we will come back several times 
+to models based on the *CNN architecture*,
+since CNN models apply to visual data, which makes them great for providing intuitively understandable examples.
+
+After some progress had been made in the 1980s and 1990s, progress stalled again. 
 Looking back, it is clear that one of the reasons was that the computers used then just did not have sufficient computational 
 capabilities to train practically useful models.
 AI researchers tended to focus on other types of systems, for example 
@@ -262,32 +331,35 @@ carefully hand-crafted **expert systems** which require large amounts of hand-co
 (`read more here <https://en.wikipedia.org/wiki/Expert_system>`_).
 However, there were three notable figures - 
 `Yoshua Bengio <https://en.wikipedia.org/wiki/Yoshua_Bengio>`_,
-Geoffrey Hinton and Yann LeCun, who kept the flame of curiousity regarding deep learning alive 
+Geoffrey Hinton and Yann LeCun, who kept the flame of curiosity regarding deep learning alive 
 even when other researchers moved on. 
 Over the decades, they collectively supervised 50+ PhD students on various topics.
 
-Lets fast forward to 2008. Deep learning was seen by the industry mostly as a curious historical relic.
+.. raw:: html   
+
+   <p class="golden_heading"><span>2010s</span></p>
+
+By the late 2000s, deep learning was seen by the industry mostly as a curious historical relic.
 A breakthrough came from an unexpected place. A researcher named `Fei-Fei Li <https://en.wikipedia.org/wiki/Fei-Fei_Li>`_
 had been working on vision models for several years and had developed
 `an intuition <https://arstechnica.com/ai/2024/11/how-a-stubborn-computer-scientist-accidentally-launched-the-deep-learning-boom/>`_
-that for making progress,
-more comprehensive high-quality training dataset would be necessary.
+that making progress would require a much larger, high-quality training dataset.
 She was also inspired by an 
 `estimate <http://wexler.free.fr/library/files/biederman%20%281987%29%20recognition-by-components.%20a%20theory%20of%20human%20image%20understanding.pdf>`_ 
 by vision scientist Irving Biederman - that the average person 
-recognizes roughly 30,000 different kinds of objects.    
+recognizes roughly 30'000 different kinds of objects.    
 With just a few colleagues, limited funding, 2 years of hard work, and a lot of ingenuity, she managed to compile a dataset of *14 million images*, 
-carefully annotated into 22 000 categories, which she named **ImageNet**. She released it in 2009. To help to popularize it, she also launched the 
+carefully annotated into 22'000 categories, which she named **ImageNet**. She released it in 2009. To help popularize it, she also launched the 
 ImageNet competition, where AI systems could compete with each other in the image classification task.
 
 In 2010 and 2011, winners of the ImageNet competition used techniques that were only slight improvements from the state of the art 
 (mostly expert systems).
 In 2012, `Alex Krizhevsky <https://en.wikipedia.org/wiki/Alex_Krizhevsky>`_, 
 `Ilya Sutskever <https://en.wikipedia.org/wiki/Ilya_Sutskever>`_, 
-and Geoffrey Hinton won the ImageNet competition using an AI system **AlexNet**, which was an example of
+and Geoffrey Hinton won the ImageNet competition using an AI system called **AlexNet**, which was an example of
 a Convolutional Neural Network (CNN) - a model architecture that had waited for its time for several decades. 
-It crushed the competition with an error rate of just *15%*
-(winners of 2010 and 2011 had demonstrated error rates almost twice as large - 28% and 26%, correspondingly).
+It crushed the competition with an error rate of just 15%
+(winners of 2010 and 2011 had demonstrated error rates almost twice as large).
 At the same time, the training time for AlexNet was *mere days* (instead of months, which would have been expected at the time). 
 This event was a huge catalyst for the following boom in deep learning (and AI in general).
 
@@ -297,10 +369,10 @@ Secondly, the researchers behind AlexNet managed to use
 `GPU chips <https://www.ingameloop.com/graphics-cards/learn/what-does-a-gpu-do-for-gaming/>`_
 to efficiently parallelize the training process. 
 
-After the computation, many people wanted to know answers to questions such as:
+After the competition, many people wanted to know answers to questions such as:
 
 * How did AlexNet manage to beat the hand-crafted expert systems by such a large margin?
-* Furthermore, how can a model like CNN even succeed at such a complicated task like image classification?
+* Furthermore, how can a model like CNN even succeed at such a complicated task as image classification?
 
 The scientists showed that after successful training, a CNN model has a property that we already observed 
 for human brains: 
@@ -310,15 +382,13 @@ Consider how a CNN model processes an image of a clownfish (below):
 
 * earlier layers detect edges and colors (e.g., the edge of an orange stripe);
 * following layers start to combine them into texture-like feature groups (e.g., an orange-white striped pattern);
-* later layers assemble whole object parts (e.g., fin of a clownfish);
+* later layers assemble whole object parts (e.g., the fin of a clownfish);
 * final layers combine the parts and their position & orientation to detect the object class (a clownfish).
 
 Thus, the CNNs manage to utilize one of the central pillars of intelligence: representing complex relationships via a 
-combination of 
-simpler relationships. In the next section we will have a look at how the learning process actually works.
-Before that, we will once more have a look at how the same process occurs for humans.
+combination of simpler relationships.
 
-**A remark**. *The AlexNet model has 8 layers and approximately 60 million neurons.*
+**A remark**. *The AlexNet model has 8 layers and approximately 60 million parameters (weights).*
 
 .. image:: /images/part2/clownfish30.jpg
    :alt: A clownfish.
@@ -330,86 +400,51 @@ Before that, we will once more have a look at how the same process occurs for hu
    https://fishesofaustralia.net.au/home/species/1275
 
 ======================================
-How do babies learn?
+What is a weight?
 ======================================
 
-At birth, newborns don't see the world in full color - their vision is mostly limited to stark contrasts of light and dark,
-and they can only 
-`differentiate between strong, contrasting colors <https://www.healthline.com/health/baby/when-can-babies-see-color>`_.
-At one month of age, they still do not see the world clearly - their vision is 
-`blurry <https://www.nationwidechildrens.org/family-resources-education/health-wellness-and-safety-resources/helping-hands/infant-vision-birth-to-one-year>`_
-and near-sighted.
-Research from 2024 `has also shown <https://neurosciencenews.com/infant-vision-development-ai-27078>`_ that babies prefer to 
-look at simple, high-contrast patterns and edges found in everyday environments; furthermore, this is very important
-for the development of their visual skills. At later stages of child's development, they start to recognize and understand
-more complex visual aspects of their environment.
+Before we can discuss AI models and their training processes, we need a solid understanding of 
+the concept of a **weight** in an AI model. A weight is a number (positive, negative, or 0) that shows the strength of 
+the connection between two neurons.
 
-What follows is that the development of the visual system and the learning process occur in parallel - 
-as the baby's visual system develops to allow for 
-seeing more complex input (from mostly black-and-white to color, from blurry and short-sighted to sharp and fully developed), the brain learns
-to recognize and interpret increasingly complex patterns. Every time a child learns something, it causes some neural connections to be strengthened 
-or new connections to be formed.
-At various phases of growth, different layers in the brain are undergoing their most active periods of 
-development. Finally, it is important to note that sleeping also 
-`plays a crucial role <https://www.quantamagazine.org/dueling-brain-waves-anchor-or-erase-learning-during-sleep-20191024/>`_
-in the learning process in the human brain.
+Image classifiers like CNNs are excellent for illustrating such abstract concepts. Consider a model that analyzes an 
+image and identifies the animal species in it. To make things more interesting, we consider two animals 
+that are very similar in some ways, but rather different in another way: a cheetah and a leopard.
 
-Curiously, at the moment of birth a baby already has almost 
-`all of the neurons <https://scienceinsights.org/how-developed-is-a-babys-brain-at-birth/>`_ that the adult will have. 
-The learning process is not about *producing new neurons*, it is about the process of new connections (**synapses**) *forming* 
-between the existing neurons, unused connections being *pruned* (removed), and the strengths of connections *changing*.
-
-.. raw:: html
-
-   <embed>
-      <p style="font-size: 0.8em;">There is also an important process in brain development for making existing networks quicker - 
-      <a class="reference external" href="https://www.zerotothree.org/resource/what-are-the-most-important-changes-in-the-brain-after-birth/">myelination</a>. 
-      Since it has no analogue for artificial neural networks, we will not focus on it; however, feel free to read about it if you are 
-      interested in how the brain matures.
-      </p>
-   </embed>
-
-======================================
-What is a weight in an AI model?
-======================================
-
-Before we can discuss AI models and their training processes, we need to have a solid understanding about 
-the concept of a **weight** in an AI model. A weight shows how strong is the connection between two neurons.
-On the following image, bigger weights are drawn as bolder arrows.
-
-.. image:: /images/part2/artificial_neuron.png
-   :alt: Artificial neuron
-
-*Artificial neuron with various weights (image by author).*
-
-In neural nets, weights can also have a negative value (depicted as a dashed arrow above). This negative value has 
-the effect of that neuron acting as a brake
-for the neuron in the next layer (the technical term is "**inhibition**"). 
-Consider a network trying to distinguish a cheetah from a leopard - both are big cats with four legs, a tail, 
-and spotted fur.
-The distinguish feature is the *shape of the spots* (see below) - cheetahs have solid, single black spots; leopards have complex, 
-multi-colored rosettes.
-
-.. role:: just-bold
-
-In the above image of a neuron, we could have:
-
-* :just-bold:`y` - neuron for detecting cheetahs
-* :just-bold:`x`\ :sub:`3` - "has rosettes"
-
-The weight for :just-bold:`x`\ :sub:`3` is negative, since *cheetahs don't have rosettes*. This means that whenever in the previous layer 
-the neuron :just-bold:`x`\ :sub:`3` has detected rosettes, it will negatively affect the probability of detection of the image class "cheetah".
-
-**A remark**. Other neurons (:just-bold:`x`\ :sub:`1`\ , :just-bold:`x`\ :sub:`2`\ , and :just-bold:`x`\ :sub:`4`) can 
-represent positive patterns that help detecting *both* cheetahs and leopards, like "*cat-like animal*", "*has four legs*", or "*has a tail*".
+Judging by the body outline alone, the cheetah and leopard are remarkably similar. Both of them are big cats
+with a similar size and a feline silhouette. 
+The distinguishing factor is their coat – cheetahs have black spots on their fur and leopards have multi-colored rosettes.
 
 .. image:: /images/part2/cheetah_leopard.png
    :alt: Cheetah vs leopard 
 
 *Cheetah (above) vs leopard (below). Source: Wikimedia Commons (cropped).*
 
+The last layer of the image classification model usually contains one neuron for each of the possible image classes (in this case, the animals).
+We concentrate on two neurons in that last layer that correspond to the classification results “cheetah” and “leopard”.
+It is then reasonable to expect that the preceding layer of the model will contain neurons that represent:
+
+* concepts that apply to both of those animals (e.g. “large feline”);
+* concepts that distinguish those animals from each other (e.g. “black spots”, or “multi-colored rosettes”).
+
+On the image below, weights (connections between neurons) are depicted as arrows. Bolder arrows correspond to strong associations
+(e.g. “has black spots” :math:`\rightarrow` “cheetah”). Thinner arrows correspond to somewhat weaker associations 
+(e.g. “large feline” :math:`\rightarrow` “cheetah”).
+Dashed arrows represent negative weights – that is, factors that block (**inhibit**) the next neuron from activating 
+(e.g. “multi-colored rosettes” :math:`\not\rightarrow` “cheetah”).
+The numerical values of weights are written above the arrows.
+
+.. image:: /images/part2/artificial_neuron.png
+   :alt: Decision neurons
+
+*Simplified diagram of neurons for detecting cheetahs and leopards (image by author).*
+
+Of course, this is just a toy example - in actual neural networks, each individual classification decision 
+receives input signals from hundreds 
+or thousands of different neurons in the preceding layer, each of them playing a small part in the decision process.
+
 Human brains also make use of inhibitory signals in various contexts, including vision. If you are interested, click on the following box to expand it
-and learn more - it turns out that those effects also help to explain some optical illusions!
+and learn more - it turns out that this inhibition mechanism is actually the cause for some common optical illusions!
 
 .. raw:: html
 
@@ -417,59 +452,103 @@ and learn more - it turns out that those effects also help to explain some optic
       <details>
          <summary>Click here to read how inhibitory signals are used in the human brain.</summary>
          <p>Imagine a dark tree next to a bright sky; focus on the edge where the two meet.
-         When light from the sky hits the receptors in the eye, neurons fire strong active signals ("it is bright here") 
+         When light from the sky hits the receptors in the eye, neurons fire strong active signals (“it is bright here”) 
          and <em>also send</em> inhibitory 
-         (negative) signals to <em>their neighbor neurons</em>, causing the dark tree appear even darker than it actually is.
+         (negative) signals to <em>their neighbor neurons</em>, causing the dark tree to appear even darker than it actually is.
          This causes the borders between dark and bright objects to have a lot of contrast and look crisp.</p>
          <p>Curiously, this exact same process that increases the contrast between dark and light areas (called
          <a class="reference external" href="https://en.wikipedia.org/wiki/Lateral_inhibition#Visual_inhibition">visual lateral inhibition</a>)
          is exactly the cause for 
          <a class="reference external" href="https://en.wikipedia.org/wiki/Grid_illusion">several optical illusions</a>
-         where the viewer sees black dots appearing on white background.</p>
+         where the viewer may see black dots appearing on a white background.</p>
+         <img alt="Grid illusion" src="../../images/part2/grid_illusion.png"><p><em>A grid illusion. Source: Wikimedia commons</em></p>
+         <!-- https://pressbooks.atlanticoer-relatlantique.ca/openneuroscience/chapter/chapter-9-sensation-and-perception-the-visual-system/ -->
       </details>
    </embed>
 
-======================================
-How does AI learn?
-======================================
+==========================
+The process of learning
+==========================
 
-The word "learning" has a very specific meaning in machine learning:
+At the moment of birth, a baby already has almost 
+`all of the neurons <https://scienceinsights.org/how-developed-is-a-babys-brain-at-birth/>`_ that an adult will have. 
+Learning is not about *producing new neurons*; rather, it happens as new connections (**synapses**) *form* 
+between existing neurons, unused ones are *pruned* away (removed), and the strengths of those connections *change*.
+
+An analogous mechanism drives learning in AI.
+
+.. raw:: html
+
+   <embed>
+      <details>
+         <summary>Click here to read more about the development of a child's brain and the visual system.</summary>
+         <p>At birth, newborns don't see the world in full color - their vision is mostly limited to stark contrasts of light and dark,
+         and they can only
+         <a class="reference external" href="https://www.healthline.com/health/baby/when-can-babies-see-color">differentiate between strong, contrasting colors</a>.
+         At one month of age, they still do not see the world clearly - their vision is
+         <a class="reference external" href="https://www.nationwidechildrens.org/family-resources-education/health-wellness-and-safety-resources/helping-hands/infant-vision-birth-to-one-year">blurry</a>
+         and near-sighted.
+         Research from 2024 <a class="reference external" href="https://neurosciencenews.com/infant-vision-development-ai-27078">has also shown</a> that babies prefer to
+         look at simple, high-contrast patterns and edges found in everyday environments; furthermore, this is very important
+         for the development of their visual skills. At later stages of child's development, they start to recognize and understand
+         more complex visual aspects of their environment.</p>
+         <p>What follows is that the development of the visual system and the learning process occur in parallel -
+         as the baby's visual system develops to allow for
+         seeing more complex input (from mostly black-and-white to color, from blurry and short-sighted to sharp and fully developed), the brain learns
+         to recognize and interpret increasingly complex patterns. Every time a child learns something, it causes some neural connections to be strengthened
+         or new connections to be formed.
+         At various phases of growth, different layers in the brain are undergoing their most active periods of
+         development. Finally, it is important to note that sleeping also
+         <a class="reference external" href="https://www.quantamagazine.org/dueling-brain-waves-anchor-or-erase-learning-during-sleep-20191024/">plays a crucial role</a>
+         in the learning process in the human brain.</p>
+         <p style="font-size: 0.8em;">There is also an important process in brain development for making existing networks quicker -
+         <a class="reference external" href="https://www.zerotothree.org/resource/what-are-the-most-important-changes-in-the-brain-after-birth/">myelination</a>.
+         Since it has no analogue for artificial neural networks, we will not focus on it; however, feel free to read about it if you are
+         interested in how the brain matures.
+         </p>
+      </details>
+   </embed>
+
+The word “learning” has a very specific meaning in machine learning:
 it means that during the training process some weights are strengthened and some are weakened. 
 The mathematical operations themselves connecting the previous layer with the next one do not change; only the weights do. 
-This begs the question: how does the training process select the weights to change to gradually produce a useful AI model such as the AlexNet?
+This begs the question: how does the training process select the weights to change to gradually produce a useful AI model such as AlexNet?
 
-**Remark**. *Keep in mind that computers do not "see" the image the same way as humans do. Instead, they see an image as a grid of pixels,
+**Remark**. *Keep in mind that computers do not “see” the image the same way as humans do. Instead, they see an image as a grid of pixels,
 and each pixel is just 3 numbers for the AI model - corresponding to the amount of red, green, and blue in that pixel.
 In that sense, for AI the whole image is just a grid of numbers.*
 
-As an initial step, a model is chosen with all of the weights being completely random in a given range.
-In the example of AlexNet, this means that the model will produce completely random outputs (e.g., classifying a image of random noise
+As an initial step, a model is chosen with all of the weights being *completely random* in a given range.
+In the example of AlexNet, this means that the model will produce completely random outputs (e.g., classifying an image of random noise
 as an elephant). Now, at each step, the following happens:
 
-* A small batch of images (e.g., 128 images in case of AlexNet) is chosen randomly.
-* For each of the images in that batch, the error rate is calculated (how good or bad the prediction was).
+* A small batch of images (e.g., 128 images in the case of AlexNet) is chosen randomly.
+* For each of the images in that batch, prediction error is calculated (based on whether the predictions agree with the labels assigned by human digitizers).
 * Using clever mathematical techniques (such as `backpropagation and chain rule <https://www.3blue1brown.com/lessons/backpropagation/>`_), 
   it is calculated for *each weight* how much changing that specific weight in a 
-  positive/negative direction would have affected the error rates of the model.
-* Each weight is changed by a tiny amount in the direction (calculated in the previous step) that most improves the error rates.
+  positive/negative direction would have affected the prediction error of the model.
+* Each weight is changed by a tiny amount in the direction (calculated in the previous step) that most improves the predictions.
 
-This process is then repeated millions of times; if everything goes as expected, the error rates should start to fall and the 
+This process is then repeated millions of times; if everything goes as expected, the prediction errors should start to fall and the 
 model should learn to recognize features and classify images correctly and reliably. 
 
-**Remark**. *Mathematically, the hard part is calculating how changing of each specific weight would have affected the resulting error rate,
+**Remark**. *Mathematically, the hard part is calculating how changing each specific weight would have affected the resulting prediction error,
 since each layer also affects each subsequent layer as well. Remember that a single image classification model will have tens or hundreds of 
 millions of neurons, so the efficiency of this calculation is crucial. This is the problem that the*
 `technique of backpropagation solved <https://techhistorylab.com/history-of-backpropagation-deep-learning/>`_.
-*Recall from the historical overview above that backpropagation was invented only in 1980s after several decades of research into this area.*
+*Recall from the historical overview above that backpropagation was invented only in the 1980s after several decades of research into this area.*
 
-Lets walk through an example of how this training process could start. We are at the first step, where the model has been initialized randomly. 
-The image that we are given depicts a slightly cloudy sky and the image has been classified (by a human, before training) as "sky".
-In the network that has been initialized randomly, there will be neurons in the earlier layers which respond to the blue color; 
-and there will be neurons in the layer laters that eventually lead to the image class "sky" being activated. Since we have just started training,
-the image is as likely to be classified as the "sky" as a "strawberry". Since the number of neurons is large, there will be (just by chance) 
-some neurons that react to the color blue and eventually affect the result being classified as the sky. So if the given batch contains 
-images of sky, those weights that support this relationship ("lot of blue => image could depict the sky") are strengthened. At the same time,
-weights representing alternative potential relationships (e.g., "lot of blue => image could depict a strawberry") are weakened.
+Let's walk through an example of how this training process could start. The training process considers the first image of the first batch,
+which happens to depict a slightly cloudy sky. 
+Since the network has been initialized randomly, there will be neurons in the earlier layers which respond to blue pixels; 
+and there will be neurons in the later layers that eventually lead to the image class “sky” being activated. Since we have just started training,
+the image is equally likely to be classified as “sky” or “strawberry”. Since the number of neurons is large, there will be (just by chance) 
+some neurons that react to the color blue and push the classification toward “sky”. So if the given batch contains 
+images of the sky, those weights that support this relationship (“blue pixels” :math:`\rightarrow` “image could depict the sky”) 
+are slightly strengthened. At the same time,
+weights representing alternative potential relationships (e.g., “blue pixels” :math:`\rightarrow` “image could depict a strawberry”) 
+are slightly weakened.
+Over thousands of iterations, such relationships take form and become functional.
 
 Of course, this is just the easiest type of heuristic one can have. In order to become truly effective at classifying images 
 (e.g., images of the sky), the model has to learn (i.e., find corresponding weights):
@@ -478,7 +557,7 @@ Of course, this is just the easiest type of heuristic one can have. In order to 
 * to understand how simple edges combine into basic edges and textures;
 * to how complex shapes consist of simpler shapes and geometric forms.
 
-Take the the example of detecting a clownfish. Lets assume that model has learned that clownfish have orange and white stripes on them.
+Take the the example of detecting a clownfish. Let's assume that model has learned that clownfish have orange and white stripes on them.
 The detection capability of the model will increase if it also starts making sure that those orange and white stripes are next to each other
 and alternate in color. For this to happen, some neurons in the later layers have to specialize to respond to the positional information of 
 those shapes (orange/white stripes) that were detected in the preceding layers.
@@ -490,12 +569,12 @@ improvement steps.
 ------------
 
 The crucial question is whether there is a sufficient amount of positive and negative examples in the data set: 
-the model may take "shortcuts" if the input data does not punish for it. There is a 
+the model may take “shortcuts” if the input data does not punish for it. There is a 
 `famous study <https://arxiv.org/abs/1807.04975>`_ that showed that image detection models often rely extensively on the environmental context for 
 detecting animals (concrete example: cows are usually photographed on grassy pastures). If there is an image of a cow in a new context
 (e.g., cow on a paved road, or cow on a beach), the model will fail to classify it as a cow. 
 What has happened is that instead of learning the complex anatomical features of a cow (ears, muzzle, body shape), the model has learned a 
-simpler rule: "somewhat cow-like animal on a green pasture => cow". This is an example of what is called **shortcut learning**.
+simpler rule: “somewhat cow-like animal on a green pasture :math:`\rightarrow` cow”. This is an example of what is called **shortcut learning**.
 
 .. raw:: html
 
@@ -525,16 +604,16 @@ In the case of AI systems, this is usually not something that is easy to do.
 Luckily, 
 `there is a webpage <https://poloclub.github.io/cnn-explainer/>`_
 that contains a *visual explainer* of a CNN model.
-This webpage runs a CNN model called "Tiny VGG" *directly in your browser*, allowing to upload your own image and 
+This webpage runs a CNN model called “Tiny VGG” *directly in your browser*, allowing to upload your own image and 
 see the classification model crunching through it before your own eyes.
 
 Notice that this CNN model is quite limited: it only accepts tiny images (64x64 pixels) and sorts them to one of the 10 pre-defined classes.
 This is intentional; first, it enables the model to run smoothly in a web browser. Secondly (and more importantly), 
 this allows the model to be simple enough to visually illustrate what really happens at each step. Try clicking on different 
-steps to get an intuitive understanding of what happens at various steps and how the model "sees" the image.
+steps to get an intuitive understanding of what happens at various steps and how the model “sees” the image.
 
 A word of warning, though - since my overview of the topic has been rather high-level, I have not given all of the necessary
-definitions for understanding CNNs. I have not explained concepts like *convolutional layers*, *kernel layers*,
+definitions for understanding CNNs. I have not explained concepts like *convolutional layers*, *kernel layers*, *ReLU activations*,
 and *max pooling* that are used in the visual explainer page. If you want to learn those definitions, open the collapsible accordion 
 box below. If not, just head directly to the `visual explainer page <https://poloclub.github.io/cnn-explainer/>`_ and play with the model.
 
@@ -560,7 +639,7 @@ box below. If not, just head directly to the `visual explainer page <https://pol
 How to see inside the model?
 ================================================
 
-Lets consider a seemingly simple question - "do we fully understand how those models work?"
+Let's consider a seemingly simple question - “do we fully understand how those models work?”
 
 On the one hand, for a given local model, the model's architecture is fully known. 
 Also, at any point of training, all of the weights are known and can be inspected.
@@ -578,15 +657,15 @@ Or even deeper - which neurons caused the viewer to feel an emotion based on how
 
 Of course, both neuroscientists and AI researchers have developed techniques to overcome those issues. However, since a large part of 
 human cognition and model capabilities are complex and emergent properties, it is not often easy to give simple and intuitive answers to such 
-questions. For example, in the early days of modern brain research, scientists tended to make absolute statements like "each specific brain 
-region controls just one distinct mental task". Modern neuroscience shows that high-level intelligence emerges from interconnected, dynamic 
+questions. For example, in the early days of modern brain research, scientists tended to make absolute statements like “each specific brain 
+region controls just one distinct mental task”. Modern neuroscience shows that high-level intelligence emerges from interconnected, dynamic 
 networks rather than isolated single components. In the context of AI research, this is especially a problem for investigating general-purpose
 models like LLMs.
 
 In the context of image recognition models, researchers have found clever ways to visually represent the inner workings of the AI models.
 One of those techniques is a **saliency map**. 
 It is used to high-light the pixels in the input image that were most strongly used in the 
-process of assigning the category label - e.g., "chair" or "cow" 
+process of assigning the category label - e.g., “chair” or “cow” 
 (`read more here <https://www.geeksforgeeks.org/machine-learning/what-is-saliency-map/>`_). 
 Recall the earlier example where detection of cows relied on detection of 
 grass by an extensive amount. In that case, the saliency map would strongly high-light the pixels containing grass, which would inform the 
@@ -615,8 +694,8 @@ In the next image, we can see a *feature visualisation* for a group of neurons t
 
 This page allows to `navigate through feature visualisations <https://distill.pub/2017/feature-visualization/appendix/>`_ of a CNN model
 called GoogLeNet. Notice that initial layers (3a and 3b) correspond to simple textures, whereas later layers correspond to more 
-complicated concepts. For each layer, there are visualisations that maximally excite a group of neurons ("positive channel") and visualisations that 
-least excite that same group of neurons ("negative channel"). More explanations can be found `here <https://distill.pub/2017/feature-visualization/>`_.
+complicated concepts. For each layer, there are visualisations that maximally excite a group of neurons (“positive channel”) and visualisations that 
+least excite that same group of neurons (“negative channel”). More explanations can be found `here <https://distill.pub/2017/feature-visualization/>`_.
 
 ===================================================
 The importance of a goal function
@@ -638,76 +717,8 @@ As we will see in the next blog post, this is one of the reasons that LLMs have 
 that where previously considered the hardest hills to conquer (e.g., mathematics), while the progress has been lagging a bit
 more behind in some other areas. However, over time, clever techniques have been developed to address this shortcoming.
 
-==================================================
-Narrow AI vs general-purpose AI
-==================================================
-
-In a very broad sense, AI systems can be divided into two:
-
-* **narrow** AI systems, which can perform one (or a few) specific functions (e.g., AlexNet);
-* **general-purpose** AI systems, which can perform a variety of tasks (e.g., any LLM).
-
-**NB!** The last definition should not be confused with "AGI" ("Artificial General Intelligence"), which is defined as "*an AI system that 
-that matches or surpasses human capabilities across virtually all cognitive tasks*". I would like to take the opportunity to point out that AGI is a vague term and people often interpret it differently, reducing its usefulness.
-
-On the other hand, the distinction between *narrow* and *general-purpose* AI systems 
-is much more clear-cut - the distinction focuses on the *applicability* of the model, not its capabilities. Even the earliest version of Chat-GPT
-were *general-purpose* (even though they were not very capable).
-
-For many people, the word "AI" has become synonymous to LLMs. I think that this is rather problematic and makes it extremely hard to have 
-meaningful public discourse about risks and benefits of AI systems and their regulation. A lot of valid and difficult questions 
-about LLMs (in particular about their safety and alignment) are either non-issues or much milder for more narrow AI systems.
-Of course, there are also issues that are relevant in both cases (e.g., bias).
-
-Consider also energy efficiency. For example, lets compare the energy usage (in 
-`joules <https://whateverconverter.com/glossary/joule/>`_)
-of taking a single image and detecting the content of the image (i.e., an image classification task):
-
-* For a typical **narrow** AI system, the energy usage falls in the range of 0.05-2 joules 
-  (`more details <https://arxiv.org/pdf/2412.09731>`_) - the equivalent of a household LED lightbulb shining for less than 0.1 seconds (essentially, one blink of a LED).
-* For a LLM, the energy usage for the same classification task could take ~200-300 joules (`more details <https://arxiv.org/abs/2311.16863>`_). 
-  If the answer is given by the LLM in the conversational format, the answer can easily be more than 10 times longer, bringing the energy usage to over 3000 joules - 
-  the LED lightbulb shining for 4 minutes straight.
-
-For me, the difference is mind-blowing: using an LLM for the same task uses **~3000** times more energy!
-
-.. raw:: html
-
-   <embed>
-      <details>
-         <summary>Click here for an explanation - where does the 3000x energy difference come from?</summary>
-         <ul class="simple">
-         <li><p>As already mentioned, large part of it is that conversational answers take a lot more energy to produce - and LLMs <em>love</em> to be wordy.</p></li>
-         <li><p>Even if the classification result is provided without unnecessary clutter ("A golden retriever sitting on a grass field at sunset"), LLMs still build up
-         the answer word by word (<em>token by token, to be more precise - more about that in the next blog post</em>), using up a considerable amount of energy for 
-         producing each word.</p></li>
-         <li><p>Unlike lightweight traditional models, LLMs require power-hungry GPU clusters to process requests.</p></li>
-         <li><p>The architecture of LLMs is vastly heavier - evaluating its billions of neurons requires far more layer-by-layer computation than a narrow AI system.</p></li>
-         </ul>
-         <p style="font-size: 0.8em;">There are many estimates for LLM energy usage in different contexts, some lower and some significantly higher 
-         than the paper I cited above (which gave an estimate of ~200-300 joules). 
-         I chose this paper, since it looked at classification tasks specifically and it represented a middle ground between some of the more extreme 
-         (both low and high) 
-         estimates; the highest estimates reached 10000 joules.
-         Of course, as model sizes continue to grow, they will become even more energy-intensive.</p>
-      </details>
-   </embed>
-
-For all of those reasons, I think that everyone should keep in mind that:  
-
-.. math::
-
-  AI \neq LLM.   
-
-In general, whenever there is a narrow AI model that solves a given task as well as a general-purpose AI model, I would recommend
-to use the narrow AI model.
-
-Crucially, narrow AI systems have produced (and continue to produce!) many impressive results. In the following section,
-we will have a look at three examples from Google DeepMind that predate the creation of modern chatbots; the last one of them may 
-be honestly be characterized as the greatest biological breakthrough ever achieved by an AI system (as of today, in 2026).
-
 =========================================
-What has deep learning given us?
+Mida on kitsas AI meile andnud?
 =========================================
 
 After AlexNet was released in 2012, the field of deep learning experienced an avalanche of renewed interest. 
@@ -730,13 +741,13 @@ For this, computer games proved to be a useful medium.
 
 In 2014, DeepMind 
 `published research <https://deepmind.google/blog/deep-reinforcement-learning/>`_
-about a model (**DQN** - "deep Q-learning") that could learn to play a wide range of classical 1980s computer games 
+about a model (**DQN** - “deep Q-learning”) that could learn to play a wide range of classical 1980s computer games 
 (such as Pong, Breakout or Space Invaders) without having any prior description about how those games work.
 Instead, they used deep learning methods, letting the model learn by trying to play the games -
 providing the game's screen as an input (and the game's score) to the model at every frame.
 Model could only interact with the game by choosing which keys to press.
 
-Initially, the model starts out by "pressing" random keys at times. Throughout the training, models
+Initially, the model starts out by “pressing” random keys at times. Throughout the training, models
 accidentally stumble on tactics which increase the chances of achieving a high score and the corresponding weights in the network
 get **reinforced**.
 In machine learning, this is called **reinforcement learning** - the network takes actions and is scored based on the result
@@ -820,7 +831,7 @@ some of the steps can not be so easily side-stepped, like clinical testing and o
 
 At the same time, we already have one incredible biological breakthrough in an area that had seen only limited progress in 50 years - protein folding.
 The problem's statement sounds innocent enough: given a protein, what 3D shape does this protein molecule take? 
-Proteins consist of 22 different amino acids; those can be thought of as "universal LEGO bricks" that the body uses for various purposes.
+Proteins consist of 22 different amino acids; those can be thought of as “universal LEGO bricks” that the body uses for various purposes.
 The role of the proteins is largely determined by the 3D shape that they take (which in turn is determined by which amino acids repel and attract each
 other). Here are some examples for illustrative purposes:
 
@@ -902,7 +913,7 @@ and how it is different from the preceding AI architectures.
       <ul><li>AI (Google Gemini) was used to find additional sources for this post; 
       all sources were manually verified before citing.</li> 
       <li>AI was used to simplify some of the more complex & technical concepts (e.g. regarding human vision).</li>
-      <!--<li>AI was used in the final proof-reading process for pointing out improvement possibilities, but not for re-writing text.</li></ul>-->
+      <li>AI was used in the final proof-reading process for pointing out improvement possibilities, but not for re-writing text.</li></ul>
       Total contribution of AI in terms of effort during the process: 5-10%
       </div>
    </embed>
