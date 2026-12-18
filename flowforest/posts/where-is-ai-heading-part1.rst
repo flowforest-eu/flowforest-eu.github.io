@@ -39,11 +39,11 @@ This is exactly what was done by `METR <https://metr.org/>`_ (a non-profit resea
       <div class="info_block">
          <p>After I wrote this blog post, 
          <a class="reference external" href="https://metr.org/time-horizons/">METR announced</a>
-         that they will not further update the time horizon graph that this blog post focuses on.</p>
+         that they will not further update the <strong>time horizon graph</strong> that this blog post focuses on.</p>
          <p>However, in
-         <a class="reference external" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update">November, 2026 they announced</a>
-         an update on this topic. To get the full picture, I recommend:
-         <ul><li>to first read this blog post (“Where is AI heading - part 1”) to understand the context;</li>
+         <a class="reference external" href="https://metr.org/blog/2026-11-20-q4-2026-capability-update">November 2026 they announced</a>
+         an update, which provides an updated version of that graph. To get the full picture, I recommend:
+         <ul><li>to first read this blog post (“<em>Where is AI heading - part 1</em>”) to understand the context;</li>
          <li>then to read their updated assessment about AI capabilities.</li>
          </p>
       </div>
